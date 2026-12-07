@@ -639,7 +639,7 @@ function Indicators() {
 // 8 · Públicos e aplicações
 // ---------------------------------------------------------------------------
 const AUDIENCES: { i: Icon; t: string; d: string; tags: string[] }[] = [
-  { i: GraduationCap, t: "Universidades e fazendas-escola", d: "Estudantes registram as visitas; orientadores acompanham e revisam o que foi feito.", tags: ["Visitas", "Revisão"] },
+  { i: GraduationCap, t: "Pesquisa, consultorias e fazendas", d: "A equipe de campo lança as avaliações; a coordenação técnica revisa, analisa e compartilha.", tags: ["Visitas", "Revisão"] },
   { i: Building2, t: "Estações experimentais", d: "Vários ensaios ao mesmo tempo, com local, fase e calendário de acompanhamento.", tags: ["Experimentos", "Agenda"] },
   { i: Microscope, t: "Centros e instituições de pesquisa", d: "Resultados registrados com fonte, validados pelo responsável e com histórico.", tags: ["Resultados", "Histórico"] },
   { i: Sprout, t: "Empresas de P&D agrícola", d: "Visão consolidada de estudos, responsáveis e pendências por área e cultura.", tags: ["Indicadores", "Pendências"] },
@@ -906,11 +906,11 @@ function Closing() {
             Agendar uma demonstração
           </Cta>
           <Cta href={piloto} variant="secondary">
-            Conhecer o projeto piloto
+            Conhecer o Bento
           </Cta>
         </div>
         <CtaNote />
-        <p className="s-small opacity-60">Bento · gestão de pesquisas e experimentos · desenvolvido a partir do projeto Entomo Agro 360</p>
+        <p className="s-small opacity-60">Bento · gestão de ensaios agrícolas</p>
       </div>
     </div>
   );

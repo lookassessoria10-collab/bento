@@ -87,7 +87,7 @@ export default async function PainelGeral({ searchParams }: PageProps<"/app">) {
           <>
             {ctx.orgNome} · {f.de || f.ate ? `período ${f.de ? fmtDate(f.de) : "início"} a ${f.ate ? fmtDate(f.ate) : fmtDate(ref)}` : "todo o histórico"} · referência {fmtDate(ref)}
             {p.ultimaAtualizacao && <> · última atualização {fmtDateTime(p.ultimaAtualizacao)}</>}
-            {pm && <> · mês {pm} de {totalMeses} do piloto</>}
+            {pm && <> · mês {pm} de {totalMeses} do programa</>}
           </>
         }
         actions={
@@ -360,7 +360,7 @@ export default async function PainelGeral({ searchParams }: PageProps<"/app">) {
               </CardBody>
             </Card>
             <Card>
-              <CardHeader title={`Taxa de atualização — ${fmtMonth(ref.slice(0, 7))}`} description="Regra do piloto: ensaios com atualização devida no mês." />
+              <CardHeader title={`Taxa de atualização — ${fmtMonth(ref.slice(0, 7))}`} description="Regra do programa: ensaios com atualização devida no mês." />
               <CardBody>
                 <p className="font-display text-3xl font-semibold tabular text-brand-950">{pilot.taxa.percentual === null ? "Dados insuficientes" : `${pilot.taxa.percentual}%`}</p>
                 <p className="mt-1 text-xs text-muted">
@@ -381,7 +381,7 @@ export default async function PainelGeral({ searchParams }: PageProps<"/app">) {
               </CardBody>
             </Card>
             <Card>
-              <CardHeader title="Linha do tempo do piloto" description={ctx.settings?.piloto_inicio ? `Início em ${fmtDate(ctx.settings.piloto_inicio)} · ${totalMeses} meses` : "Início do piloto não configurado."} />
+              <CardHeader title="Linha do tempo do programa" description={ctx.settings?.piloto_inicio ? `Início em ${fmtDate(ctx.settings.piloto_inicio)} · ${totalMeses} meses` : "Início do piloto não configurado."} />
               <CardBody>
                 {(milestones ?? []).length ? (
                   <ol className="grid grid-cols-2 gap-2">
@@ -394,7 +394,7 @@ export default async function PainelGeral({ searchParams }: PageProps<"/app">) {
                     ))}
                   </ol>
                 ) : (
-                  <p className="text-sm text-muted">Sem marcos do piloto cadastrados para esta organização.</p>
+                  <p className="text-sm text-muted">Sem marcos do programa cadastrados para esta organização.</p>
                 )}
               </CardBody>
             </Card>

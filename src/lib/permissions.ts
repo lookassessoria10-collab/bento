@@ -7,9 +7,9 @@ export type Role = (typeof ROLES)[number];
 
 export const ROLE_LABELS: Record<Role, string> = {
   admin: "Administrador do sistema",
-  coordenacao: "Coordenação / Orientador",
+  coordenacao: "Coordenação técnica",
   pesquisador: "Pesquisador responsável",
-  estudante: "Estudante / Equipe executora",
+  estudante: "Equipe de campo / executora",
   editor: "Editor / Revisor designado",
   leitor: "Leitor interno",
 };

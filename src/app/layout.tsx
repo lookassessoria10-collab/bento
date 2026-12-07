@@ -7,7 +7,7 @@ const outfit = Outfit({ variable: "--font-outfit", subsets: ["latin"], display: 
 
 export const metadata: Metadata = {
   title: { default: "Bento | Gestão científica", template: "%s | Bento" },
-  description: "Bento — plataforma de gestão científica do projeto Entomo Agro 360.",
+  description: "Bento — plataforma para gestão de ensaios agrícolas: campo, estatística, rankings e compartilhamento com clientes.",
   applicationName: "Bento",
   appleWebApp: { capable: true, title: "Bento", statusBarStyle: "default" },
 };

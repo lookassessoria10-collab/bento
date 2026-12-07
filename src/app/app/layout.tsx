@@ -4,6 +4,7 @@ import { requireContext, has, hasFinalReview } from "@/lib/auth";
 import { ROLE_LABELS } from "@/lib/permissions";
 import { AppShell, type NavItem } from "@/components/shell";
 import { Flash } from "@/components/client";
+import { ASSINATURA_PADRAO } from "@/lib/marca";
 
 export const metadata: Metadata = { robots: { index: false, follow: false } };
 
@@ -37,16 +38,17 @@ export default async function AppLayout({ children }: LayoutProps<"/app">) {
   if (has(ctx, "editorial.criar") || hasFinalReview(ctx)) nav.push({ href: "/app/editorial", label: "Publicações", icon: "editorial", section: "documentos" });
   nav.push({ href: "/app/equipe", label: "Equipe", icon: "equipe", section: "admin" });
   nav.push({ href: "/app/configuracoes", label: "Configurações", icon: "configuracoes", section: "admin" });
-  nav.push({ href: "/app/ajuda", label: "Guia de uso", icon: "ajuda", section: "ajuda" });
+  nav.push({ href: "/app/ajuda", label: "Central de ajuda", icon: "ajuda", section: "ajuda" });
 
   return (
     <AppShell
       nav={nav}
       user={{ nome: ctx.nome, papel: ctx.roles.map((r) => ROLE_LABELS[r]).join(", ") }}
       orgNome={ctx.orgNome}
-      assinatura={ctx.settings?.assinatura ?? "Gestão científica | Entomo Agro 360"}
+      assinatura={ctx.settings?.assinatura ?? ASSINATURA_PADRAO}
       unread={unread ?? 0}
       demo={ctx.orgIsDemo}
+      podeCriar={has(ctx, "experimentos.criar")}
     >
       <Suspense>
         <Flash />

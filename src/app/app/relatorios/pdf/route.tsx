@@ -24,9 +24,9 @@ export async function GET(req: NextRequest) {
   const d = await loadReport(ctx, p);
   const meta = { titulo: "Indicadores do piloto", identificador: `Indicadores ${fmtDate(p.de)}–${fmtDate(p.ate)}`, geradoPor: ctx.nome, geradoEm: new Date().toISOString(), rascunho: false, assinatura: ctx.settings?.assinatura, demo: ctx.orgIsDemo };
   const buf = await renderToBuffer(
-    <DocRoot title="Indicadores do piloto">
+    <DocRoot title="Indicadores do programa">
       <BentoPage meta={meta}>
-        <Text style={s.h1}>Indicadores do piloto</Text>
+        <Text style={s.h1}>Indicadores do programa</Text>
         <Text style={s.small}>
           Período: {fmtDate(p.de)} a {fmtDate(p.ate)}. Valores calculados a partir dos registros do Bento; uso interno.
         </Text>

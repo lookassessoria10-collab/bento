@@ -64,7 +64,7 @@ export function EditorialItemFields({
       <Field label="Revisor científico designado" name="revisor_cientifico" hint="Usado em conteúdo educativo sem experimento vinculado.">
         <Select name="revisor_cientifico" defaultValue={(i.revisor_cientifico as string) ?? ""} options={members} placeholder="—" />
       </Field>
-      <Field label="Revisor final / orientador" name="revisor_final">
+      <Field label="Revisor final" name="revisor_final">
         <Select name="revisor_final" defaultValue={(i.revisor_final as string) ?? ""} options={members} placeholder="—" />
       </Field>
       <Field label="Rótulos" name="labels" hint="Separe por vírgulas.">

@@ -25,7 +25,7 @@ const TABS = [
   ["institucional", "Situação institucional"],
   ["fazenda", "Fazenda e áreas"],
   ["roteiros", "Roteiros e rotinas"],
-  ["piloto", "Marcos do piloto"],
+  ["piloto", "Marcos do programa"],
   ["auditoria", "Auditoria"],
 ] as const;
 
@@ -55,7 +55,7 @@ export default async function SettingsPage({ searchParams }: PageProps<"/app/con
     return (
       <div className="grid gap-5 lg:grid-cols-3">
         <Card className="lg:col-span-2">
-          <CardHeader title="Projeto e piloto" description="O início real do piloto é configurado aqui — não é presumido." />
+          <CardHeader title="Programa de ensaios" description="O início real do programa é configurado aqui — não é presumido." />
           <CardBody>
             <ActionForm action={saveProjectSettings} className="grid gap-3 md:grid-cols-2">
               <fieldset disabled={!admin} className="contents">
@@ -65,7 +65,7 @@ export default async function SettingsPage({ searchParams }: PageProps<"/app/con
                 <Field label="Assinatura da plataforma" name="assinatura" required>
                   <Input name="assinatura" defaultValue={s.assinatura} required />
                 </Field>
-                <Field label="Início real do piloto" name="piloto_inicio">
+                <Field label="Início real do programa" name="piloto_inicio">
                   <Input name="piloto_inicio" type="date" defaultValue={s.piloto_inicio ?? ""} />
                 </Field>
                 <Field label="Duração (meses)" name="piloto_meses">

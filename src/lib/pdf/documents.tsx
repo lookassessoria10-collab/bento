@@ -73,7 +73,7 @@ export function BulletinPdf({ content, meta, images }: { content: SnapshotConten
         <View style={{ backgroundColor: C.brand, height: "100%", padding: 56, justifyContent: "space-between" }}>
           <View style={{ flexDirection: "row", alignItems: "center", gap: 10 }}>
             <Mark size={36} gap={C.brand} />
-            <Text style={{ color: "white", fontSize: 14 }}>Entomo Agro 360</Text>
+            <Text style={{ color: "white", fontSize: 14 }}>Bento</Text>
           </View>
           <View>
             <Text style={{ color: C.accent, fontSize: 12, marginBottom: 8 }}>
@@ -358,7 +358,7 @@ export function VisitRecordPdf({ data, meta }: { data: VisitRecordData; meta: Do
           <View style={s.col}>
             <KV label="Visita" value={`${data.visita.titulo} (${dt})`} />
             <KV label="Local" value={data.visita.local} />
-            <KV label="Estudantes participantes" value={data.participantes.join(", ")} />
+            <KV label="Equipe participante" value={data.participantes.join(", ")} />
           </View>
         </View>
         <KV label="Objetivo" value={r.objetivo} />

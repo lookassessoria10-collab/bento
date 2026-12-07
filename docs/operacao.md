@@ -2,14 +2,15 @@
 
 ## Primeiro uso (produção, sem dados fictícios)
 
-O banco de produção nasce apenas com: organização Entomo Agro 360, configurações, situação institucional “Em alinhamento”, Fazenda Meraki (adesão pendente), as quatro pessoas citadas na proposta (sem e-mail e sem conta; orientador “pendente de confirmação”), marcos dos meses 1–6, roteiro padrão de visita e rotina mensal. **Nenhum experimento, resultado ou publicação.**
+O banco de produção nasce apenas com: a organização inicial (configuração da migração `initial_config`), configurações, situação institucional “Em alinhamento”, Fazenda Meraki (adesão pendente), as quatro pessoas citadas na proposta (sem e-mail e sem conta; “pendente de confirmação”), marcos dos meses 1–6, roteiro padrão de visita e rotina mensal. **Nenhum experimento, resultado ou publicação.**
 
-1. Administrador entra (criado via `bootstrap:admin`) → Configurações: início real do piloto.
+1. Administrador entra (criado via `bootstrap:admin`) → Configurações: início real do programa.
 2. Equipe → Convidar (e-mail real + papel) → enviar o link por canal institucional.
 3. Configurações › Fazenda e áreas: cadastrar talhões/setores.
 4. Equipe › Pessoas: cadastrar pesquisadores (com ou sem conta).
 5. Experimentos › Novo: cadastrar com fonte, informante e data. Vincular o pesquisador como “proprietário” em Participantes (com conta) para que ele valide.
 6. Visitas › Agendar → realizar → fichas → conferência.
+7. Ensaios em campo: Ensaios › “Novo ensaio (assistente)”. O passo a passo completo está em [ensaios-campo.md](ensaios-campo.md) e na Central de ajuda (`/app/ajuda`).
 7. Resultados → conferência → validação do responsável.
 8. Editorial → pauta/boletim/dossiê → fixar versão → conferência → validação → revisão final → PDF final → registrar publicação.
 
@@ -27,7 +28,7 @@ O banco de produção nasce apenas com: organização Entomo Agro 360, configura
 - Resultados: “Validar esta versão” e escolha os canais autorizados. Correções posteriores exigem nova validação.
 - Revisões e aprovações: valide ou devolva com justificativa os conteúdos que citam seus estudos.
 
-## Professor orientador / coordenação
+## Coordenação técnica
 
 - Revisão final: escolha canais por versão; o sistema bloqueia se faltar validação ou autorização de imagem.
 - Revogue publicações com motivo e errata quando necessário.

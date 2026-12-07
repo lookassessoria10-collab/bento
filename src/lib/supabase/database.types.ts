@@ -279,6 +279,26 @@ isOneToOne: false
       referencedColumns: ["id","organization_id"]
     }
                   ]
+                },"cultures": {
+                  Row: {
+                    "ativo": boolean,"codigo": string,"created_at": string,"descricao": string | null,"id": string,"nome": string,"ordem": number,"organization_id": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "ativo"?: boolean,"codigo": string,"created_at"?: string,"descricao"?: string | null,"id"?: string,"nome": string,"ordem"?: number,"organization_id"?: string | null
+                  }
+                  Update: {
+                    "ativo"?: boolean,"codigo"?: string,"created_at"?: string,"descricao"?: string | null,"id"?: string,"nome"?: string,"ordem"?: number,"organization_id"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "cultures_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"dashboard_share_access": {
                   Row: {
                     "acessos": number,"dia": string,"link_id": string,"organization_id": string
@@ -723,16 +743,48 @@ isOneToOne: false
       referencedColumns: ["id","organization_id"]
     }
                   ]
-                },"experiment_treatments": {
+                },"experiment_plots": {
                   Row: {
-                    "codigo": string | null,"created_at": string,"descricao": string,"experiment_id": string,"fonte": string | null,"id": string,"ordem": number,"organization_id": string
+                    "area_util_m2": number | null,"ativa": boolean,"bloco": number | null,"codigo": string,"created_at": string,"experiment_id": string,"id": string,"is_demo": boolean,"observacoes": string | null,"ordem": number,"organization_id": string,"treatment_id": string | null,"updated_at": string,"updated_by": string | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "codigo"?: string | null,"created_at"?: string,"descricao": string,"experiment_id": string,"fonte"?: string | null,"id"?: string,"ordem"?: number,"organization_id": string
+                    "area_util_m2"?: number | null,"ativa"?: boolean,"bloco"?: number | null,"codigo": string,"created_at"?: string,"experiment_id": string,"id"?: string,"is_demo"?: boolean,"observacoes"?: string | null,"ordem"?: number,"organization_id": string,"treatment_id"?: string | null,"updated_at"?: string,"updated_by"?: string | null
                   }
                   Update: {
-                    "codigo"?: string | null,"created_at"?: string,"descricao"?: string,"experiment_id"?: string,"fonte"?: string | null,"id"?: string,"ordem"?: number,"organization_id"?: string
+                    "area_util_m2"?: number | null,"ativa"?: boolean,"bloco"?: number | null,"codigo"?: string,"created_at"?: string,"experiment_id"?: string,"id"?: string,"is_demo"?: boolean,"observacoes"?: string | null,"ordem"?: number,"organization_id"?: string,"treatment_id"?: string | null,"updated_at"?: string,"updated_by"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "experiment_plots_experiment_id_organization_id_fkey"
+      columns: ["experiment_id","organization_id"]
+isOneToOne: false
+      referencedRelation: "experiments"
+      referencedColumns: ["id","organization_id"]
+    },{
+      foreignKeyName: "experiment_plots_treatment_id_organization_id_fkey"
+      columns: ["treatment_id","organization_id"]
+isOneToOne: false
+      referencedRelation: "experiment_treatments"
+      referencedColumns: ["id","organization_id"]
+    },{
+      foreignKeyName: "experiment_plots_updated_by_fkey"
+      columns: ["updated_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"experiment_treatments": {
+                  Row: {
+                    "codigo": string | null,"created_at": string,"descricao": string,"experiment_id": string,"fonte": string | null,"id": string,"ordem": number,"organization_id": string,"testemunha": boolean,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "codigo"?: string | null,"created_at"?: string,"descricao": string,"experiment_id": string,"fonte"?: string | null,"id"?: string,"ordem"?: number,"organization_id": string,"testemunha"?: boolean,"updated_at"?: string
+                  }
+                  Update: {
+                    "codigo"?: string | null,"created_at"?: string,"descricao"?: string,"experiment_id"?: string,"fonte"?: string | null,"id"?: string,"ordem"?: number,"organization_id"?: string,"testemunha"?: boolean,"updated_at"?: string
                   }
                   Relationships: [
                     {
@@ -745,14 +797,14 @@ isOneToOne: false
                   ]
                 },"experiments": {
                   Row: {
-                    "acompanhamento_ativo": boolean,"alvos_biologicos": (string)[],"archived_at": string | null,"archived_by": string | null,"area_tematica": string | null,"calendario_avaliacoes": string | null,"codigo": string,"codigo_institucional": string | null,"codigo_seq": number,"coordenadas_fonte": string | null,"created_at": string,"created_by": string | null,"culturas": (string)[],"data_conferencia": string | null,"data_informacao": string | null,"data_inicio": string | null,"data_termino_efetiva": string | null,"data_termino_prevista": string | null,"delineamento": string | null,"demo_meta": Json | null,"descricao": string | null,"disponibilidade": Database["public"]['Enums']["info_status"],"farm_area_id": string | null,"farm_id": string | null,"fase": Database["public"]['Enums']["experiment_phase"],"fonte_cadastro": string | null,"id": string,"import_batch_id": string | null,"informante": string | null,"is_demo": boolean,"justificativa": string | null,"latitude": number | null,"linhas_pesquisa": (string)[],"local_descricao": string | null,"longitude": number | null,"motivo_interrupcao": string | null,"nivel_acesso": Database["public"]['Enums']["access_level"],"num_repeticoes": number | null,"objetivo_geral": string | null,"objetivos_especificos": string | null,"observacoes_escopo": string | null,"organismos": (string)[],"organization_id": string,"palavras_chave": (string)[],"periodicidade_acompanhamento": string,"pesquisador_principal_id": string | null,"protocolo_referencia": string | null,"resumo_metodologico": string | null,"search": unknown,"titulo": string,"titulo_curto": string | null,"unidades_experimentais": string | null,"updated_at": string,"updated_by": string | null
+                    "acompanhamento_ativo": boolean,"alvos_biologicos": (string)[],"archived_at": string | null,"archived_by": string | null,"area_tematica": string | null,"area_util_parcela_m2": number | null,"avaliadores": (string)[],"calendario_avaliacoes": string | null,"ciclo": string | null,"codigo": string,"codigo_institucional": string | null,"codigo_seq": number,"coordenadas_fonte": string | null,"created_at": string,"created_by": string | null,"criterios_ranking": NonNullable<Json>,"cultivar": string | null,"culturas": (string)[],"culture_id": string | null,"data_conferencia": string | null,"data_emergencia": string | null,"data_informacao": string | null,"data_inicio": string | null,"data_plantio": string | null,"data_termino_efetiva": string | null,"data_termino_prevista": string | null,"delineamento": string | null,"demo_meta": Json | null,"descricao": string | null,"disponibilidade": Database["public"]['Enums']["info_status"],"farm_area_id": string | null,"farm_id": string | null,"fase": Database["public"]['Enums']["experiment_phase"],"fonte_cadastro": string | null,"id": string,"import_batch_id": string | null,"informante": string | null,"is_demo": boolean,"justificativa": string | null,"latitude": number | null,"linhas_pesquisa": (string)[],"local_descricao": string | null,"longitude": number | null,"motivo_interrupcao": string | null,"nivel_acesso": Database["public"]['Enums']["access_level"],"num_repeticoes": number | null,"objetivo_geral": string | null,"objetivos_especificos": string | null,"observacoes_escopo": string | null,"organismos": (string)[],"organization_id": string,"palavras_chave": (string)[],"periodicidade_acompanhamento": string,"pesquisador_principal_id": string | null,"protocolo_referencia": string | null,"responsavel_tecnico": string | null,"resumo_metodologico": string | null,"search": unknown,"sistema": string | null,"talhao": string | null,"titulo": string,"titulo_curto": string | null,"unidades_experimentais": string | null,"updated_at": string,"updated_by": string | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "acompanhamento_ativo"?: boolean,"alvos_biologicos"?: (string)[],"archived_at"?: string | null,"archived_by"?: string | null,"area_tematica"?: string | null,"calendario_avaliacoes"?: string | null,"codigo": string,"codigo_institucional"?: string | null,"codigo_seq": number,"coordenadas_fonte"?: string | null,"created_at"?: string,"created_by"?: string | null,"culturas"?: (string)[],"data_conferencia"?: string | null,"data_informacao"?: string | null,"data_inicio"?: string | null,"data_termino_efetiva"?: string | null,"data_termino_prevista"?: string | null,"delineamento"?: string | null,"demo_meta"?: Json | null,"descricao"?: string | null,"disponibilidade"?: Database["public"]['Enums']["info_status"],"farm_area_id"?: string | null,"farm_id"?: string | null,"fase"?: Database["public"]['Enums']["experiment_phase"],"fonte_cadastro"?: string | null,"id"?: string,"import_batch_id"?: string | null,"informante"?: string | null,"is_demo"?: boolean,"justificativa"?: string | null,"latitude"?: number | null,"linhas_pesquisa"?: (string)[],"local_descricao"?: string | null,"longitude"?: number | null,"motivo_interrupcao"?: string | null,"nivel_acesso"?: Database["public"]['Enums']["access_level"],"num_repeticoes"?: number | null,"objetivo_geral"?: string | null,"objetivos_especificos"?: string | null,"observacoes_escopo"?: string | null,"organismos"?: (string)[],"organization_id": string,"palavras_chave"?: (string)[],"periodicidade_acompanhamento"?: string,"pesquisador_principal_id"?: string | null,"protocolo_referencia"?: string | null,"resumo_metodologico"?: string | null,"search"?: never,"titulo": string,"titulo_curto"?: string | null,"unidades_experimentais"?: string | null,"updated_at"?: string,"updated_by"?: string | null
+                    "acompanhamento_ativo"?: boolean,"alvos_biologicos"?: (string)[],"archived_at"?: string | null,"archived_by"?: string | null,"area_tematica"?: string | null,"area_util_parcela_m2"?: number | null,"avaliadores"?: (string)[],"calendario_avaliacoes"?: string | null,"ciclo"?: string | null,"codigo": string,"codigo_institucional"?: string | null,"codigo_seq": number,"coordenadas_fonte"?: string | null,"created_at"?: string,"created_by"?: string | null,"criterios_ranking"?: NonNullable<Json>,"cultivar"?: string | null,"culturas"?: (string)[],"culture_id"?: string | null,"data_conferencia"?: string | null,"data_emergencia"?: string | null,"data_informacao"?: string | null,"data_inicio"?: string | null,"data_plantio"?: string | null,"data_termino_efetiva"?: string | null,"data_termino_prevista"?: string | null,"delineamento"?: string | null,"demo_meta"?: Json | null,"descricao"?: string | null,"disponibilidade"?: Database["public"]['Enums']["info_status"],"farm_area_id"?: string | null,"farm_id"?: string | null,"fase"?: Database["public"]['Enums']["experiment_phase"],"fonte_cadastro"?: string | null,"id"?: string,"import_batch_id"?: string | null,"informante"?: string | null,"is_demo"?: boolean,"justificativa"?: string | null,"latitude"?: number | null,"linhas_pesquisa"?: (string)[],"local_descricao"?: string | null,"longitude"?: number | null,"motivo_interrupcao"?: string | null,"nivel_acesso"?: Database["public"]['Enums']["access_level"],"num_repeticoes"?: number | null,"objetivo_geral"?: string | null,"objetivos_especificos"?: string | null,"observacoes_escopo"?: string | null,"organismos"?: (string)[],"organization_id": string,"palavras_chave"?: (string)[],"periodicidade_acompanhamento"?: string,"pesquisador_principal_id"?: string | null,"protocolo_referencia"?: string | null,"responsavel_tecnico"?: string | null,"resumo_metodologico"?: string | null,"search"?: never,"sistema"?: string | null,"talhao"?: string | null,"titulo": string,"titulo_curto"?: string | null,"unidades_experimentais"?: string | null,"updated_at"?: string,"updated_by"?: string | null
                   }
                   Update: {
-                    "acompanhamento_ativo"?: boolean,"alvos_biologicos"?: (string)[],"archived_at"?: string | null,"archived_by"?: string | null,"area_tematica"?: string | null,"calendario_avaliacoes"?: string | null,"codigo"?: string,"codigo_institucional"?: string | null,"codigo_seq"?: number,"coordenadas_fonte"?: string | null,"created_at"?: string,"created_by"?: string | null,"culturas"?: (string)[],"data_conferencia"?: string | null,"data_informacao"?: string | null,"data_inicio"?: string | null,"data_termino_efetiva"?: string | null,"data_termino_prevista"?: string | null,"delineamento"?: string | null,"demo_meta"?: Json | null,"descricao"?: string | null,"disponibilidade"?: Database["public"]['Enums']["info_status"],"farm_area_id"?: string | null,"farm_id"?: string | null,"fase"?: Database["public"]['Enums']["experiment_phase"],"fonte_cadastro"?: string | null,"id"?: string,"import_batch_id"?: string | null,"informante"?: string | null,"is_demo"?: boolean,"justificativa"?: string | null,"latitude"?: number | null,"linhas_pesquisa"?: (string)[],"local_descricao"?: string | null,"longitude"?: number | null,"motivo_interrupcao"?: string | null,"nivel_acesso"?: Database["public"]['Enums']["access_level"],"num_repeticoes"?: number | null,"objetivo_geral"?: string | null,"objetivos_especificos"?: string | null,"observacoes_escopo"?: string | null,"organismos"?: (string)[],"organization_id"?: string,"palavras_chave"?: (string)[],"periodicidade_acompanhamento"?: string,"pesquisador_principal_id"?: string | null,"protocolo_referencia"?: string | null,"resumo_metodologico"?: string | null,"search"?: never,"titulo"?: string,"titulo_curto"?: string | null,"unidades_experimentais"?: string | null,"updated_at"?: string,"updated_by"?: string | null
+                    "acompanhamento_ativo"?: boolean,"alvos_biologicos"?: (string)[],"archived_at"?: string | null,"archived_by"?: string | null,"area_tematica"?: string | null,"area_util_parcela_m2"?: number | null,"avaliadores"?: (string)[],"calendario_avaliacoes"?: string | null,"ciclo"?: string | null,"codigo"?: string,"codigo_institucional"?: string | null,"codigo_seq"?: number,"coordenadas_fonte"?: string | null,"created_at"?: string,"created_by"?: string | null,"criterios_ranking"?: NonNullable<Json>,"cultivar"?: string | null,"culturas"?: (string)[],"culture_id"?: string | null,"data_conferencia"?: string | null,"data_emergencia"?: string | null,"data_informacao"?: string | null,"data_inicio"?: string | null,"data_plantio"?: string | null,"data_termino_efetiva"?: string | null,"data_termino_prevista"?: string | null,"delineamento"?: string | null,"demo_meta"?: Json | null,"descricao"?: string | null,"disponibilidade"?: Database["public"]['Enums']["info_status"],"farm_area_id"?: string | null,"farm_id"?: string | null,"fase"?: Database["public"]['Enums']["experiment_phase"],"fonte_cadastro"?: string | null,"id"?: string,"import_batch_id"?: string | null,"informante"?: string | null,"is_demo"?: boolean,"justificativa"?: string | null,"latitude"?: number | null,"linhas_pesquisa"?: (string)[],"local_descricao"?: string | null,"longitude"?: number | null,"motivo_interrupcao"?: string | null,"nivel_acesso"?: Database["public"]['Enums']["access_level"],"num_repeticoes"?: number | null,"objetivo_geral"?: string | null,"objetivos_especificos"?: string | null,"observacoes_escopo"?: string | null,"organismos"?: (string)[],"organization_id"?: string,"palavras_chave"?: (string)[],"periodicidade_acompanhamento"?: string,"pesquisador_principal_id"?: string | null,"protocolo_referencia"?: string | null,"responsavel_tecnico"?: string | null,"resumo_metodologico"?: string | null,"search"?: never,"sistema"?: string | null,"talhao"?: string | null,"titulo"?: string,"titulo_curto"?: string | null,"unidades_experimentais"?: string | null,"updated_at"?: string,"updated_by"?: string | null
                   }
                   Relationships: [
                     {
@@ -766,6 +818,12 @@ isOneToOne: false
       columns: ["created_by"]
 isOneToOne: false
       referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "experiments_culture_id_fkey"
+      columns: ["culture_id"]
+isOneToOne: false
+      referencedRelation: "cultures"
       referencedColumns: ["id"]
     },{
       foreignKeyName: "experiments_farm_area_id_organization_id_fkey"
@@ -855,6 +913,56 @@ isOneToOne: false
 isOneToOne: false
       referencedRelation: "profiles"
       referencedColumns: ["id"]
+    }
+                  ]
+                },"field_sheet_scans": {
+                  Row: {
+                    "confirmado_em": string | null,"confirmado_por": string | null,"created_at": string,"created_by": string | null,"erro": string | null,"experiment_id": string,"faixa": string | null,"file_id": string | null,"id": string,"is_demo": boolean,"linhas_salvas": number | null,"modelo": string | null,"organization_id": string,"pagina": number | null,"resultado": Json | null,"simulado": boolean,"stage_template_id": string | null,"status": string,"visit_record_id": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "confirmado_em"?: string | null,"confirmado_por"?: string | null,"created_at"?: string,"created_by"?: string | null,"erro"?: string | null,"experiment_id": string,"faixa"?: string | null,"file_id"?: string | null,"id"?: string,"is_demo"?: boolean,"linhas_salvas"?: number | null,"modelo"?: string | null,"organization_id": string,"pagina"?: number | null,"resultado"?: Json | null,"simulado"?: boolean,"stage_template_id"?: string | null,"status"?: string,"visit_record_id"?: string | null
+                  }
+                  Update: {
+                    "confirmado_em"?: string | null,"confirmado_por"?: string | null,"created_at"?: string,"created_by"?: string | null,"erro"?: string | null,"experiment_id"?: string,"faixa"?: string | null,"file_id"?: string | null,"id"?: string,"is_demo"?: boolean,"linhas_salvas"?: number | null,"modelo"?: string | null,"organization_id"?: string,"pagina"?: number | null,"resultado"?: Json | null,"simulado"?: boolean,"stage_template_id"?: string | null,"status"?: string,"visit_record_id"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "field_sheet_scans_confirmado_por_fkey"
+      columns: ["confirmado_por"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "field_sheet_scans_created_by_fkey"
+      columns: ["created_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "field_sheet_scans_experiment_id_organization_id_fkey"
+      columns: ["experiment_id","organization_id"]
+isOneToOne: false
+      referencedRelation: "experiments"
+      referencedColumns: ["id","organization_id"]
+    },{
+      foreignKeyName: "field_sheet_scans_file_id_organization_id_fkey"
+      columns: ["file_id","organization_id"]
+isOneToOne: false
+      referencedRelation: "files"
+      referencedColumns: ["id","organization_id"]
+    },{
+      foreignKeyName: "field_sheet_scans_stage_template_id_fkey"
+      columns: ["stage_template_id"]
+isOneToOne: false
+      referencedRelation: "stage_templates"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "field_sheet_scans_visit_record_id_organization_id_fkey"
+      columns: ["visit_record_id","organization_id"]
+isOneToOne: false
+      referencedRelation: "visit_records"
+      referencedColumns: ["id","organization_id"]
     }
                   ]
                 },"files": {
@@ -1079,6 +1187,44 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"management_decisions": {
+                  Row: {
+                    "aplicar_defensivo": boolean,"coletar_amostra": boolean,"comunicar_cliente": boolean,"created_at": string,"created_by": string | null,"dose": string | null,"experiment_id": string,"id": string,"is_demo": boolean,"justificativa": string | null,"observacoes": string | null,"organization_id": string,"prazo": string | null,"produto": string | null,"reavaliar": boolean,"responsavel": string | null,"updated_at": string,"updated_by": string | null,"visit_record_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "aplicar_defensivo"?: boolean,"coletar_amostra"?: boolean,"comunicar_cliente"?: boolean,"created_at"?: string,"created_by"?: string | null,"dose"?: string | null,"experiment_id": string,"id"?: string,"is_demo"?: boolean,"justificativa"?: string | null,"observacoes"?: string | null,"organization_id": string,"prazo"?: string | null,"produto"?: string | null,"reavaliar"?: boolean,"responsavel"?: string | null,"updated_at"?: string,"updated_by"?: string | null,"visit_record_id": string
+                  }
+                  Update: {
+                    "aplicar_defensivo"?: boolean,"coletar_amostra"?: boolean,"comunicar_cliente"?: boolean,"created_at"?: string,"created_by"?: string | null,"dose"?: string | null,"experiment_id"?: string,"id"?: string,"is_demo"?: boolean,"justificativa"?: string | null,"observacoes"?: string | null,"organization_id"?: string,"prazo"?: string | null,"produto"?: string | null,"reavaliar"?: boolean,"responsavel"?: string | null,"updated_at"?: string,"updated_by"?: string | null,"visit_record_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "management_decisions_created_by_fkey"
+      columns: ["created_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "management_decisions_experiment_id_organization_id_fkey"
+      columns: ["experiment_id","organization_id"]
+isOneToOne: false
+      referencedRelation: "experiments"
+      referencedColumns: ["id","organization_id"]
+    },{
+      foreignKeyName: "management_decisions_updated_by_fkey"
+      columns: ["updated_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "management_decisions_visit_record_id_organization_id_fkey"
+      columns: ["visit_record_id","organization_id"]
+isOneToOne: false
+      referencedRelation: "visit_records"
+      referencedColumns: ["id","organization_id"]
+    }
+                  ]
                 },"memberships": {
                   Row: {
                     "created_at": string,"delegacao_revisao_final": boolean,"fim": string | null,"id": string,"inicio": string,"invited_by": string | null,"organization_id": string,"role": Database["public"]['Enums']["org_role"],"status": Database["public"]['Enums']["member_status"],"updated_at": string,"user_id": string
@@ -1247,6 +1393,62 @@ isOneToOne: false
 isOneToOne: true
       referencedRelation: "organizations"
       referencedColumns: ["id"]
+    }
+                  ]
+                },"plot_assessments": {
+                  Row: {
+                    "confianca_ocr": number | null,"created_at": string,"created_by": string | null,"experiment_id": string,"id": string,"is_demo": boolean,"observacao": string | null,"ocorrencia": boolean,"ocorrencia_descricao": string | null,"organization_id": string,"origem": string,"plot_id": string,"scan_id": string | null,"stage_template_id": string | null,"updated_at": string,"updated_by": string | null,"valores": NonNullable<Json>,"visit_record_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "confianca_ocr"?: number | null,"created_at"?: string,"created_by"?: string | null,"experiment_id": string,"id"?: string,"is_demo"?: boolean,"observacao"?: string | null,"ocorrencia"?: boolean,"ocorrencia_descricao"?: string | null,"organization_id": string,"origem"?: string,"plot_id": string,"scan_id"?: string | null,"stage_template_id"?: string | null,"updated_at"?: string,"updated_by"?: string | null,"valores"?: NonNullable<Json>,"visit_record_id": string
+                  }
+                  Update: {
+                    "confianca_ocr"?: number | null,"created_at"?: string,"created_by"?: string | null,"experiment_id"?: string,"id"?: string,"is_demo"?: boolean,"observacao"?: string | null,"ocorrencia"?: boolean,"ocorrencia_descricao"?: string | null,"organization_id"?: string,"origem"?: string,"plot_id"?: string,"scan_id"?: string | null,"stage_template_id"?: string | null,"updated_at"?: string,"updated_by"?: string | null,"valores"?: NonNullable<Json>,"visit_record_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "plot_assessments_created_by_fkey"
+      columns: ["created_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "plot_assessments_experiment_id_organization_id_fkey"
+      columns: ["experiment_id","organization_id"]
+isOneToOne: false
+      referencedRelation: "experiments"
+      referencedColumns: ["id","organization_id"]
+    },{
+      foreignKeyName: "plot_assessments_plot_id_organization_id_fkey"
+      columns: ["plot_id","organization_id"]
+isOneToOne: false
+      referencedRelation: "experiment_plots"
+      referencedColumns: ["id","organization_id"]
+    },{
+      foreignKeyName: "plot_assessments_scan_id_organization_id_fkey"
+      columns: ["scan_id","organization_id"]
+isOneToOne: false
+      referencedRelation: "field_sheet_scans"
+      referencedColumns: ["id","organization_id"]
+    },{
+      foreignKeyName: "plot_assessments_stage_template_id_fkey"
+      columns: ["stage_template_id"]
+isOneToOne: false
+      referencedRelation: "stage_templates"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "plot_assessments_updated_by_fkey"
+      columns: ["updated_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "plot_assessments_visit_record_id_organization_id_fkey"
+      columns: ["visit_record_id","organization_id"]
+isOneToOne: false
+      referencedRelation: "visit_records"
+      referencedColumns: ["id","organization_id"]
     }
                   ]
                 },"profiles": {
@@ -1467,6 +1669,32 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"stage_templates": {
+                  Row: {
+                    "codigo": string,"colunas": NonNullable<Json>,"created_at": string,"criterio_decisao": string,"culture_id": string,"dae_max": number,"dae_min": number,"foco_avaliacao": string,"grupo_manejo": string,"id": string,"nome": string,"ordem": number,"organization_id": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "codigo": string,"colunas": NonNullable<Json>,"created_at"?: string,"criterio_decisao": string,"culture_id": string,"dae_max": number,"dae_min": number,"foco_avaliacao": string,"grupo_manejo": string,"id"?: string,"nome": string,"ordem"?: number,"organization_id"?: string | null
+                  }
+                  Update: {
+                    "codigo"?: string,"colunas"?: NonNullable<Json>,"created_at"?: string,"criterio_decisao"?: string,"culture_id"?: string,"dae_max"?: number,"dae_min"?: number,"foco_avaliacao"?: string,"grupo_manejo"?: string,"id"?: string,"nome"?: string,"ordem"?: number,"organization_id"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "stage_templates_culture_id_fkey"
+      columns: ["culture_id"]
+isOneToOne: false
+      referencedRelation: "cultures"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "stage_templates_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"task_checklist_items": {
                   Row: {
                     "feito": boolean,"id": string,"ordem": number,"organization_id": string,"task_id": string,"texto": string
@@ -1649,14 +1877,14 @@ isOneToOne: false
                   ]
                 },"visit_records": {
                   Row: {
-                    "atividades_desde_ultima": string | null,"avaliacoes_previstas": string | null,"avaliacoes_realizadas": string | null,"comentario_conferencia": string | null,"conferido_em": string | null,"conferido_por": string | null,"conteudo_potencial": string | null,"created_at": string,"created_by": string | null,"etapa_atual": string | null,"experiment_id": string,"finalizado_em": string | null,"fontes": string | null,"id": string,"informante_descricao": string | null,"informante_person_id": string | null,"is_demo": boolean,"objetivo": string | null,"observacoes_diretas": string | null,"ocorrencias_relatadas": string | null,"organization_id": string,"proxima_acao": string | null,"proxima_acao_prazo": string | null,"proxima_acao_responsavel": string | null,"resultados_disponibilizados": string | null,"situacao_analise": Database["public"]['Enums']["analysis_status"],"status": Database["public"]['Enums']["record_status"],"updated_at": string,"updated_by": string | null,"visit_id": string
+                    "atividades_desde_ultima": string | null,"avaliacoes_previstas": string | null,"avaliacoes_realizadas": string | null,"avaliador": string | null,"chuva_mm": number | null,"comentario_conferencia": string | null,"condicao_solo": string | null,"conferido_em": string | null,"conferido_por": string | null,"conteudo_potencial": string | null,"created_at": string,"created_by": string | null,"dae_real": number | null,"estadio_observado": string | null,"etapa_atual": string | null,"experiment_id": string,"finalizado_em": string | null,"fontes": string | null,"id": string,"informante_descricao": string | null,"informante_person_id": string | null,"is_demo": boolean,"objetivo": string | null,"observacoes_diretas": string | null,"ocorrencias_relatadas": string | null,"organization_id": string,"proxima_acao": string | null,"proxima_acao_prazo": string | null,"proxima_acao_responsavel": string | null,"resultados_disponibilizados": string | null,"situacao_analise": Database["public"]['Enums']["analysis_status"],"stage_template_id": string | null,"status": Database["public"]['Enums']["record_status"],"talhao": string | null,"temperatura_c": number | null,"umidade_ar_pct": number | null,"updated_at": string,"updated_by": string | null,"vento": string | null,"visit_id": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "atividades_desde_ultima"?: string | null,"avaliacoes_previstas"?: string | null,"avaliacoes_realizadas"?: string | null,"comentario_conferencia"?: string | null,"conferido_em"?: string | null,"conferido_por"?: string | null,"conteudo_potencial"?: string | null,"created_at"?: string,"created_by"?: string | null,"etapa_atual"?: string | null,"experiment_id": string,"finalizado_em"?: string | null,"fontes"?: string | null,"id"?: string,"informante_descricao"?: string | null,"informante_person_id"?: string | null,"is_demo"?: boolean,"objetivo"?: string | null,"observacoes_diretas"?: string | null,"ocorrencias_relatadas"?: string | null,"organization_id": string,"proxima_acao"?: string | null,"proxima_acao_prazo"?: string | null,"proxima_acao_responsavel"?: string | null,"resultados_disponibilizados"?: string | null,"situacao_analise"?: Database["public"]['Enums']["analysis_status"],"status"?: Database["public"]['Enums']["record_status"],"updated_at"?: string,"updated_by"?: string | null,"visit_id": string
+                    "atividades_desde_ultima"?: string | null,"avaliacoes_previstas"?: string | null,"avaliacoes_realizadas"?: string | null,"avaliador"?: string | null,"chuva_mm"?: number | null,"comentario_conferencia"?: string | null,"condicao_solo"?: string | null,"conferido_em"?: string | null,"conferido_por"?: string | null,"conteudo_potencial"?: string | null,"created_at"?: string,"created_by"?: string | null,"dae_real"?: number | null,"estadio_observado"?: string | null,"etapa_atual"?: string | null,"experiment_id": string,"finalizado_em"?: string | null,"fontes"?: string | null,"id"?: string,"informante_descricao"?: string | null,"informante_person_id"?: string | null,"is_demo"?: boolean,"objetivo"?: string | null,"observacoes_diretas"?: string | null,"ocorrencias_relatadas"?: string | null,"organization_id": string,"proxima_acao"?: string | null,"proxima_acao_prazo"?: string | null,"proxima_acao_responsavel"?: string | null,"resultados_disponibilizados"?: string | null,"situacao_analise"?: Database["public"]['Enums']["analysis_status"],"stage_template_id"?: string | null,"status"?: Database["public"]['Enums']["record_status"],"talhao"?: string | null,"temperatura_c"?: number | null,"umidade_ar_pct"?: number | null,"updated_at"?: string,"updated_by"?: string | null,"vento"?: string | null,"visit_id": string
                   }
                   Update: {
-                    "atividades_desde_ultima"?: string | null,"avaliacoes_previstas"?: string | null,"avaliacoes_realizadas"?: string | null,"comentario_conferencia"?: string | null,"conferido_em"?: string | null,"conferido_por"?: string | null,"conteudo_potencial"?: string | null,"created_at"?: string,"created_by"?: string | null,"etapa_atual"?: string | null,"experiment_id"?: string,"finalizado_em"?: string | null,"fontes"?: string | null,"id"?: string,"informante_descricao"?: string | null,"informante_person_id"?: string | null,"is_demo"?: boolean,"objetivo"?: string | null,"observacoes_diretas"?: string | null,"ocorrencias_relatadas"?: string | null,"organization_id"?: string,"proxima_acao"?: string | null,"proxima_acao_prazo"?: string | null,"proxima_acao_responsavel"?: string | null,"resultados_disponibilizados"?: string | null,"situacao_analise"?: Database["public"]['Enums']["analysis_status"],"status"?: Database["public"]['Enums']["record_status"],"updated_at"?: string,"updated_by"?: string | null,"visit_id"?: string
+                    "atividades_desde_ultima"?: string | null,"avaliacoes_previstas"?: string | null,"avaliacoes_realizadas"?: string | null,"avaliador"?: string | null,"chuva_mm"?: number | null,"comentario_conferencia"?: string | null,"condicao_solo"?: string | null,"conferido_em"?: string | null,"conferido_por"?: string | null,"conteudo_potencial"?: string | null,"created_at"?: string,"created_by"?: string | null,"dae_real"?: number | null,"estadio_observado"?: string | null,"etapa_atual"?: string | null,"experiment_id"?: string,"finalizado_em"?: string | null,"fontes"?: string | null,"id"?: string,"informante_descricao"?: string | null,"informante_person_id"?: string | null,"is_demo"?: boolean,"objetivo"?: string | null,"observacoes_diretas"?: string | null,"ocorrencias_relatadas"?: string | null,"organization_id"?: string,"proxima_acao"?: string | null,"proxima_acao_prazo"?: string | null,"proxima_acao_responsavel"?: string | null,"resultados_disponibilizados"?: string | null,"situacao_analise"?: Database["public"]['Enums']["analysis_status"],"stage_template_id"?: string | null,"status"?: Database["public"]['Enums']["record_status"],"talhao"?: string | null,"temperatura_c"?: number | null,"umidade_ar_pct"?: number | null,"updated_at"?: string,"updated_by"?: string | null,"vento"?: string | null,"visit_id"?: string
                   }
                   Relationships: [
                     {
@@ -1688,6 +1916,12 @@ isOneToOne: false
       columns: ["proxima_acao_responsavel"]
 isOneToOne: false
       referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "visit_records_stage_template_id_fkey"
+      columns: ["stage_template_id"]
+isOneToOne: false
+      referencedRelation: "stage_templates"
       referencedColumns: ["id"]
     },{
       foreignKeyName: "visit_records_updated_by_fkey"

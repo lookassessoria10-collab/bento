@@ -64,7 +64,7 @@ export default async function DossierPage({ params, searchParams }: PageProps<"/
                   <Field label="Finalidade" name="finalidade" hint="A versão de divulgação inclui apenas resultados validados para 'Dossiê' e arquivos autorizados.">
                     <Select name="finalidade" defaultValue={d.finalidade} options={optionsFrom({ interno: "Dossiê interno de trabalho", divulgacao: "Versão autorizada de divulgação" })} />
                   </Field>
-                  <Field label="Apresentação (Fazenda Meraki e Entomo Agro 360)" name="apresentacao" className="md:col-span-2" hint="Sujeita às autorizações institucionais registradas em Configurações.">
+                  <Field label="Apresentação (cliente e equipe técnica)" name="apresentacao" className="md:col-span-2" hint="Sujeita às autorizações institucionais registradas em Configurações.">
                     <Textarea name="apresentacao" rows={4} defaultValue={d.apresentacao ?? ""} />
                   </Field>
                   <Field label="Escopo e áreas abrangidas" name="escopo" className="md:col-span-2">

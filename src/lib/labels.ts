@@ -86,7 +86,7 @@ export const EDITORIAL_KIND_LABELS = {
   instagram: "Instagram",
   boletim: "Boletim",
   dossie: "Dossiê",
-  relatorio_piloto: "Relatório do piloto",
+  relatorio_piloto: "Relatório do programa",
   institucional: "Institucional",
 } as const;
 

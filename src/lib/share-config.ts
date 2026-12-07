@@ -16,6 +16,7 @@ export const SHARE_SECOES = {
   calendario: "Próximos compromissos (somente data e situação)",
   ocorrencias: "Ocorrências resumidas",
   resultados: "Resultados expressamente autorizados",
+  ensaio_campo: "Ensaio em campo selecionado: pódio, ranking e estatística (somente os tratamentos/parcelas escolhidos)",
   documentos: "Documentos expressamente liberados (lista, sem download)",
   impressao: "Permitir imprimir/salvar o painel em PDF",
   economia: "Simulação de economia de tempo (somente demonstração)",
@@ -40,8 +41,13 @@ export const shareConfigSchema = z
     experimentos: z.array(z.string().uuid()).max(500).default([]),
     de: iso.default(null),
     ate: iso.default(null),
+    /** escopo do ensaio em campo (seção ensaio_campo): listas vazias = todos os tratamentos/parcelas do ensaio */
+    ensaio_campo: z.preprocess((v) => (v === "" || v == null ? null : v), z.string().uuid().nullable()).default(null),
+    tratamentos: z.array(z.string().uuid()).max(500).default([]),
+    parcelas: z.array(z.string().uuid()).max(3000).default([]),
   })
-  .refine((c) => !c.de || !c.ate || c.de <= c.ate, { message: "Período inválido.", path: ["ate"] });
+  .refine((c) => !c.de || !c.ate || c.de <= c.ate, { message: "Período inválido.", path: ["ate"] })
+  .refine((c) => !c.secoes.includes("ensaio_campo") || !!c.ensaio_campo, { message: "Escolha o ensaio em campo a compartilhar.", path: ["ensaio_campo"] });
 export type ShareConfig = z.infer<typeof shareConfigSchema>;
 
 /** Seções efetivas: as de demonstração somem fora da organização demo, por mais que estejam salvas. */

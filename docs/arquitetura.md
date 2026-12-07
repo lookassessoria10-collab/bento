@@ -87,7 +87,9 @@ erDiagram
 5. `rls` — políticas deny-by-default
 6. `rpc` — fluxos (convite, snapshot, decisões, validação externa, publicação, revogação, fichas, resultados, rotinas, importação, feedback)
 7. `storage` — bucket privado e políticas
-8. `initial_config` — espaço Entomo Agro 360 (sem pesquisas, sem contas)
+8. `initial_config` — organização inicial (sem pesquisas, sem contas)
 9. `preview_and_audit` — pré-visualização e download auditável
 10. `visit_record_fk` — vínculo direto ficha → visita
 11. `security_fixes` — correções de NULL e de políticas de SELECT (cobertas por testes)
+
+Migração `ensaios_campo` (16): culturas e modelos de estádio (catálogo gerado de `src/lib/campo/catalogo.ts`), campos de ensaio em campo, tratamentos/parcelas em escala, visitas por estádio (DAE e clima), `plot_assessments` (valores JSONB validados por Zod, origem manual/planilha/foto_ocr, confiança do OCR), `field_sheet_scans` e `management_decisions`. Detalhes em [ensaios-campo.md](ensaios-campo.md).

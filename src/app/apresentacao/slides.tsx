@@ -80,7 +80,7 @@ export const CHAPTERS: Chapter[] = [
   { n: 3, title: "Do campo ao registro", subtitle: "Experimentos, visitas e rotina", icon: FlaskConical },
   { n: 4, title: "Dados & evidências", subtitle: "Resultados e biblioteca", icon: Microscope },
   { n: 5, title: "Revisão & publicação", subtitle: "Do texto validado ao público", icon: ClipboardCheck },
-  { n: 6, title: "Gestão do piloto", subtitle: "Indicadores, linha do tempo e equipe", icon: BarChart3 },
+  { n: 6, title: "Gestão do programa", subtitle: "Indicadores, linha do tempo e equipe", icon: BarChart3 },
   { n: 7, title: "Confiança & segurança", subtitle: "Proteção, privacidade e campo", icon: ShieldCheck },
   { n: 8, title: "Começando", subtitle: "Primeiros passos e rotina", icon: Route },
 ];
@@ -419,7 +419,7 @@ function MockBulletin() {
       <div className="absolute inset-0 flex flex-col justify-between overflow-hidden rounded-[0.8cqw] bg-gradient-to-b from-[#165d3b] to-[#0a2e1d] p-[1.4cqw] text-white shadow-2xl">
         <div className="flex items-center gap-[0.6cqw]">
           <BentoMark className="h-[2.2cqw] min-h-4 w-[2.2cqw] min-w-4" gap="#165d3b" />
-          <span className="text-[clamp(7px,0.8cqw,11px)]">Entomo Agro 360</span>
+          <span className="text-[clamp(7px,0.8cqw,11px)]">Ensaios agrícolas</span>
         </div>
         <div>
           <p className="text-[clamp(7px,0.8cqw,11px)] font-bold tracking-widest text-[#a7d572]">BOLETIM Nº 1</p>
@@ -486,7 +486,7 @@ export const SLIDES: SlideDef[] = [
   {
     id: "capa",
     ch: 0,
-    title: "Bento — gestão científica do Entomo Agro 360",
+    title: "Bento — gestão de ensaios agrícolas",
     keywords: "capa início apresentação",
     tone: "dark",
     render: () => (
@@ -494,7 +494,7 @@ export const SLIDES: SlideDef[] = [
         <Arcs className="-bottom-[14cqw] -right-[10cqw] h-[70cqw] w-[70cqw]" opacity={0.22} />
         <div className="rise flex items-center gap-[1.2cqw]">
           <BentoMark className="h-[5cqw] min-h-10 w-[5cqw] min-w-10" gap="#165d3b" />
-          <span className="s-small font-semibold tracking-[0.2em] text-white/70">GESTÃO CIENTÍFICA | ENTOMO AGRO 360</span>
+          <span className="s-small font-semibold tracking-[0.2em] text-white/70">GESTÃO DE ENSAIOS AGRÍCOLAS</span>
         </div>
         <div className="s-stack">
           <p className="s-kicker rise">Apresentação da plataforma</p>
@@ -506,7 +506,7 @@ export const SLIDES: SlideDef[] = [
           <p className="s-lead rise max-w-[56cqw]">Como o Bento organiza experimentos, visitas, resultados e a divulgação científica do projeto — e quem faz o quê em cada etapa.</p>
         </div>
         <div className="rise flex flex-wrap gap-[1.4cqw] s-small text-white/70">
-          <span>8 capítulos</span>·<span>{SLIDES.length} lâminas</span>·<span>Fazenda Meraki · Luís Eduardo Magalhães/BA</span>
+          <span>8 capítulos</span>·<span>{SLIDES.length} lâminas</span>·<span>Ensaios agrícolas em campo</span>
         </div>
       </div>
     ),
@@ -542,22 +542,22 @@ export const SLIDES: SlideDef[] = [
   {
     id: "projeto",
     ch: 1,
-    title: "O projeto Entomo Agro 360",
-    keywords: "projeto fazenda meraki uneb piloto boletim dossiê",
+    title: "Para quem é o Bento",
+    keywords: "público ensaios campo pesquisa consultoria cooperativa fazenda soja",
     tone: "light",
     render: () => (
       <div className="s-grid2 h-full">
         <Head
           k="O contexto"
-          t={<>Um projeto de <em>acompanhamento</em> e divulgação científica</>}
-          lead="Estudantes acompanham pesquisas agrícolas na Fazenda Meraki, em Luís Eduardo Magalhães (BA), e transformam o que é validado em boletins, dossiê e conteúdos."
+          t={<>Ensaios agrícolas, do <em>plantio</em> ao pódio</>}
+          lead="Para empresas de pesquisa, consultorias, cooperativas e fazendas que conduzem ensaios: coleta em campo, estatística, rankings e resultados para o cliente."
         />
         <div className="s-cards rise">
           {[
-            ["6", "meses de piloto", "com visitas mensais"],
-            ["2", "boletins", "no 3º e no 6º mês"],
-            ["1", "dossiê", "técnico-científico ao final"],
-            ["∞", "culturas", "não só entomologia"],
+            ["15", "estádios da soja", "com DAE e colunas próprias"],
+            ["2.000+", "parcelas", "por ensaio, em lote"],
+            ["1", "foto", "vira ficha digitada (OCR)"],
+            ["5", "culturas", "no catálogo inicial"],
           ].map(([n, t, d]) => (
             <div key={t} className="s-card">
               <p className="s-num text-[#2a8150]">{n}</p>
@@ -595,7 +595,7 @@ export const SLIDES: SlideDef[] = [
     tone: "light",
     render: () => (
       <div className="s-stack h-full justify-center">
-        <Head k="A plataforma" t={<>O Bento é a <em>base de acompanhamento e comunicação</em> do projeto</>} />
+        <Head k="A plataforma" t={<>O Bento é a <em>base de acompanhamento e comunicação</em> dos seus ensaios</>} />
         <div className="s-cards c3 rise">
           <Card i={Layers} t="Organizar" d="experimentos, visitas, arquivos e tarefas em um só lugar, com código único e histórico" />
           <Card i={BadgeCheck} t="Validar" d="nada é divulgado sem conferência, validação do pesquisador e autorização final" />
@@ -668,9 +668,9 @@ export const SLIDES: SlideDef[] = [
         <Head k="Quem usa" t={<>Cada pessoa vê e faz <em>só o que lhe cabe</em></>} />
         <div className="s-cards c3 rise">
           <Card i={Settings} t="Administração" d="equipe, convites e configurações — sem aprovar conteúdo" />
-          <Card i={GraduationCap} t="Coordenação / orientador" d="panorama, revisão final e liberação para publicação" />
+          <Card i={GraduationCap} t="Coordenação técnica" d="panorama, revisão final e liberação para publicação" />
           <Card i={Microscope} t="Pesquisador responsável" d="vê seus estudos e valida o que é deles" />
-          <Card i={Users} t="Estudantes / equipe" d="cadastram, visitam, registram e preparam conteúdos" />
+          <Card i={Users} t="Equipe de campo" d="cadastram, visitam, registram e preparam conteúdos" />
           <Card i={PenLine} t="Editor" d="pautas e edição; revisão final só com delegação" />
           <Card i={Eye} t="Leitor e visitante" d="consulta o que foi compartilhado ou publicado" />
         </div>
@@ -1008,7 +1008,7 @@ export const SLIDES: SlideDef[] = [
             items={[
               { i: ListChecks, t: "7 seções do pré-projeto", d: "apresentação, panorama, destaque, resultados, entomologia, agenda e créditos" },
               { i: FileText, t: "PDF real", d: "capa, numeração, versão, hash e data de geração" },
-              { i: Target, t: "Meta do piloto", d: "2 edições — nada gerado automaticamente" },
+              { i: Target, t: "Meta do programa", d: "2 edições — nada gerado automaticamente" },
             ]}
           />
         </div>
@@ -1103,7 +1103,7 @@ export const SLIDES: SlideDef[] = [
     render: () => (
       <div className="s-grid2 h-full">
         <div className="s-stack">
-          <Head k="Indicadores" t={<>Medir o piloto com <em>regras explícitas</em></>} />
+          <Head k="Indicadores" t={<>Medir o programa com <em>regras explícitas</em></>} />
           <Points
             items={[
               { i: FlaskConical, t: "Experimentos e visitas", d: "cadastrados, ativos, acompanhados, fichas conferidas" },
@@ -1124,7 +1124,7 @@ export const SLIDES: SlideDef[] = [
   {
     id: "linha-do-tempo",
     ch: 6,
-    title: "Linha do tempo do piloto",
+    title: "Linha do tempo do programa",
     keywords: "linha do tempo meses piloto marcos cronograma",
     tone: "dark",
     render: () => (
@@ -1241,7 +1241,7 @@ export const SLIDES: SlideDef[] = [
         <Head k="Primeiros passos" t={<>8 passos para colocar o projeto <em>em operação</em></>} />
         <ol className="rise grid gap-[0.7cqw] @[760px]:grid-cols-4 grid-cols-2">
           {[
-            "Configurar o início do piloto",
+            "Configurar o início do programa",
             "Convidar a equipe",
             "Cadastrar fazenda e áreas",
             "Cadastrar o 1º experimento",
@@ -1294,7 +1294,7 @@ export const SLIDES: SlideDef[] = [
         <Arcs className="-bottom-[12cqw] -right-[10cqw] h-[64cqw] w-[64cqw]" color="#ffffff" opacity={0.35} />
         <div className="rise flex items-center gap-[1cqw]">
           <BentoMark className="h-[4.4cqw] min-h-10 w-[4.4cqw] min-w-10" gap="#a7d572" />
-          <span className="s-small font-semibold tracking-[0.2em]">BENTO · ENTOMO AGRO 360</span>
+          <span className="s-small font-semibold tracking-[0.2em]">BENTO · ENSAIOS AGRÍCOLAS</span>
         </div>
         <div className="s-stack">
           <p className="s-hero rise">
@@ -1326,7 +1326,7 @@ export const SLIDES: SlideDef[] = [
 export const ROLES = [
   { id: "estudante", label: "Estudante / equipe", d: "Vou cadastrar, visitar e registrar", icon: Users },
   { id: "pesquisador", label: "Pesquisador(a)", d: "Quero acompanhar e validar meus estudos", icon: Microscope },
-  { id: "coordenacao", label: "Coordenação / orientador", d: "Acompanho o projeto e autorizo publicações", icon: GraduationCap },
+  { id: "coordenacao", label: "Coordenação técnica", d: "Acompanho os ensaios e autorizo o que é compartilhado", icon: GraduationCap },
   { id: "gestao", label: "Administração", d: "Cuido de acessos e configurações", icon: Settings },
   { id: "visitante", label: "Só quero conhecer", d: "Uma visão geral rápida", icon: Eye },
 ] as const;

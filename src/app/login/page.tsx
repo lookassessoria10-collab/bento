@@ -19,7 +19,7 @@ export default async function LoginPage({ searchParams }: PageProps<"/login">) {
   return (
     <AuthCard
       title="Entrar no Bento"
-      description="Acesso restrito à equipe do Entomo Agro 360. Contas são criadas somente por convite."
+      description="Acesso restrito a membros convidados da sua organização."
       footer={
         <>
           <Link className="text-brand-700 hover:underline" href="/recuperar-acesso">

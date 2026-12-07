@@ -12,7 +12,7 @@ export const dynamic = "force-dynamic";
 export async function generateMetadata(): Promise<Metadata> {
   const st = await portalState();
   // sem indexação enquanto o portal não estiver ativado institucionalmente
-  return { title: "Entomo Agro 360", robots: st.active ? { index: true, follow: true } : { index: false, follow: false } };
+  return { title: "Bento — gestão de ensaios agrícolas", robots: st.active ? { index: true, follow: true } : { index: false, follow: false } };
 }
 
 export default async function Home({ searchParams }: PageProps<"/">) {
@@ -26,11 +26,11 @@ export default async function Home({ searchParams }: PageProps<"/">) {
           <span className="mx-auto mb-8 flex h-24 w-24 items-center justify-center rounded-[28px] bg-surface shadow-float ring-1 ring-border/70">
             <BentoMark className="h-14 w-14" />
           </span>
-          <p className="mb-3 text-[12px] font-bold uppercase tracking-[0.18em] text-brand-600">Em desenvolvimento</p>
-          <h1 className="font-display text-4xl font-semibold tracking-tight text-brand-950 sm:text-5xl">Entomo Agro 360</h1>
+          <p className="mb-3 text-[12px] font-bold uppercase tracking-[0.18em] text-brand-600">Gestão de ensaios agrícolas</p>
+          <h1 className="font-display text-4xl font-semibold tracking-tight text-brand-950 sm:text-5xl">Bento</h1>
           <p className="mx-auto mt-5 max-w-xl text-[15px] leading-relaxed text-muted">
-            Projeto acadêmico de acompanhamento de pesquisas agrícolas e divulgação científica, em desenvolvimento. O portal público será
-            disponibilizado após o alinhamento e as autorizações institucionais.
+            Planejamento, coleta em campo (inclusive por foto do caderno), estatística, rankings e pódios, e compartilhamento seguro de
+            resultados com clientes.
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <LinkButton variant="primary" size="lg" href="/login">

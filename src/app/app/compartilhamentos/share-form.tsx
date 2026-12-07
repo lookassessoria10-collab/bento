@@ -20,15 +20,35 @@ export interface ShareFormDefaults {
   validade_dias: number;
   substitui: string | null;
   origem: string | null;
+  ensaio_campo: string | null;
+  tratamentos: string[];
+  parcelas_codigos: string;
 }
 
+export type EnsaioCampoOpcao = { id: string; label: string; restrito: boolean; tratamentos: { id: string; nome: string }[] };
+
 /** Assistente de criação: escolhas → resumo do que o destinatário verá → link exibido uma única vez. */
-export function ShareForm({ defaults, isDemo, experiments, orgNome }: { defaults: ShareFormDefaults; isDemo: boolean; experiments: { id: string; label: string; restrito: boolean }[]; orgNome: string }) {
+export function ShareForm({
+  defaults,
+  isDemo,
+  experiments,
+  orgNome,
+  ensaiosCampo = [],
+}: {
+  defaults: ShareFormDefaults;
+  isDemo: boolean;
+  experiments: { id: string; label: string; restrito: boolean }[];
+  orgNome: string;
+  ensaiosCampo?: EnsaioCampoOpcao[];
+}) {
   const [publico, setPublico] = useState<SharePublico>(defaults.publico);
   const [secoes, setSecoes] = useState<ShareSecao[]>(defaults.secoes);
   const [selected, setSelected] = useState<string[]>(defaults.experimentos);
   const [validade, setValidade] = useState(defaults.validade_dias);
   const [comSenha, setComSenha] = useState(false);
+  const [ensaio, setEnsaio] = useState<string>(defaults.ensaio_campo ?? "");
+  const [tratSel, setTratSel] = useState<string[]>(defaults.tratamentos);
+  const ensaioAtual = ensaiosCampo.find((e) => e.id === ensaio);
   const [secret, setSecret] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
   const allowed = (Object.keys(SHARE_SECOES) as ShareSecao[]).filter((s) => isDemo || !DEMO_ONLY_SECOES.includes(s));
@@ -146,6 +166,52 @@ export function ShareForm({ defaults, isDemo, experiments, orgNome }: { defaults
               {SHARE_SECOES[s]}
             </label>
           ))}
+          {secoes.includes("ensaio_campo") && (
+            <div className="mt-2 space-y-3 rounded-xl border border-brand-100 bg-brand-50/60 p-3">
+              <p className="text-sm font-semibold text-brand-950">Escopo do ensaio em campo</p>
+              {ensaiosCampo.length === 0 ? (
+                <p className="text-xs text-muted">Nenhum ensaio com cultura e estádios cadastrados. Crie um pelo assistente “Novo ensaio”.</p>
+              ) : (
+                <>
+                  <Field label="Ensaio" name="ensaio_campo" required>
+                    <Select
+                      name="ensaio_campo"
+                      value={ensaio}
+                      onChange={(ev) => {
+                        setEnsaio(ev.target.value);
+                        setTratSel([]);
+                      }}
+                      placeholder="Escolha o ensaio"
+                      options={ensaiosCampo.filter((e) => isDemo || !e.restrito).map((e) => ({ value: e.id, label: e.label }))}
+                    />
+                  </Field>
+                  {ensaioAtual && (
+                    <div>
+                      <p className="mb-1 text-xs font-semibold text-muted">Tratamentos visíveis (nenhum marcado = todos)</p>
+                      <div className="max-h-44 overflow-y-auto rounded-lg border border-border bg-surface p-2">
+                        {ensaioAtual.tratamentos.map((t) => (
+                          <label key={t.id} className="flex items-center gap-2 py-0.5 text-sm">
+                            <input
+                              type="checkbox"
+                              name="tratamentos"
+                              value={t.id}
+                              checked={tratSel.includes(t.id)}
+                              onChange={(ev) => setTratSel((cur) => (ev.target.checked ? [...cur, t.id] : cur.filter((x) => x !== t.id)))}
+                              className="accent-brand-700"
+                            />
+                            {t.nome}
+                          </label>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                  <Field label="Parcelas visíveis" name="parcelas_codigos" hint="Códigos separados por vírgula ou espaço (ex.: 101, 102, 205). Vazio = todas as parcelas dos tratamentos escolhidos.">
+                    <textarea name="parcelas_codigos" defaultValue={defaults.parcelas_codigos} rows={2} maxLength={30000} className="w-full rounded-xl border border-border-strong bg-surface px-3 py-2 font-mono text-xs" />
+                  </Field>
+                </>
+              )}
+            </div>
+          )}
           <p className="text-xs text-muted">Resultados brutos, documentos privados e dados pessoais nunca são incluídos. Fora da demonstração, resultados e documentos só aparecem se validados e liberados para divulgação.</p>
         </fieldset>
 
@@ -187,6 +253,11 @@ export function ShareForm({ defaults, isDemo, experiments, orgNome }: { defaults
           <li>
             <strong>Seções:</strong> {secoes.length ? secoes.map((s) => SHARE_SECOES[s]).join("; ") : "nenhuma"}
           </li>
+          {secoes.includes("ensaio_campo") && (
+            <li>
+              <strong>Ensaio em campo:</strong> {ensaioAtual ? `${ensaioAtual.label} — ${tratSel.length ? `${tratSel.length} tratamento(s)` : "todos os tratamentos"}` : "escolha o ensaio"}
+            </li>
+          )}
           <li>
             <strong>Validade:</strong> {validade} dias {comSenha && "· com senha"}
           </li>

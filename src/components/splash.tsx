@@ -25,7 +25,7 @@ export function BrandLoader({ full = false, label = "Carregando…" }: { full?: 
           <div className="h-full w-1/3 rounded-full bg-gradient-to-r from-brand-500 to-accent-500 animate-bento-bar" />
         </div>
         <span className="text-[13px] font-medium text-muted">{label}</span>
-        {full && <span className="text-[11px] tracking-wide text-muted/70">Gestão científica | Entomo Agro 360</span>}
+        {full && <span className="text-[11px] tracking-wide text-muted/70">Gestão de ensaios agrícolas</span>}
       </div>
     </div>
   );

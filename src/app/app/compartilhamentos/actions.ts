@@ -50,7 +50,36 @@ export async function createShareLink(fd: FormData): Promise<ActionResult> {
       experimentos: fd.getAll("experimentos").map(String).filter(Boolean),
       de: fd.get("de"),
       ate: fd.get("ate"),
+      ensaio_campo: fd.get("ensaio_campo"),
+      tratamentos: fd.getAll("tratamentos").map(String).filter(Boolean),
+      parcelas: [],
     });
+    if (cfg.secoes.includes("ensaio_campo") && cfg.ensaio_campo) {
+      const { data: ex } = await ctx.supabase.from("experiments").select("id, nivel_acesso, culture_id").eq("organization_id", ctx.orgId).eq("id", cfg.ensaio_campo).is("archived_at", null).maybeSingle();
+      if (!ex || !ex.culture_id) throw new UserError("Ensaio em campo não encontrado nesta organização.");
+      if (ex.nivel_acesso === "privado_equipe" && !ctx.orgIsDemo) throw new UserError("Ensaios de acesso restrito não podem ser compartilhados.");
+      if (cfg.tratamentos.length) {
+        const { data: ts } = await ctx.supabase.from("experiment_treatments").select("id").eq("experiment_id", ex.id).in("id", cfg.tratamentos);
+        if ((ts ?? []).length !== new Set(cfg.tratamentos).size) throw new UserError("Há tratamentos que não pertencem ao ensaio escolhido.");
+      }
+      const codigos = [...new Set(String(fd.get("parcelas_codigos") ?? "").split(/[\s,;]+/).map((c) => c.trim()).filter(Boolean))];
+      if (codigos.length > 3000) throw new UserError("Máximo de 3.000 parcelas por link.");
+      if (codigos.length) {
+        const achadas: { id: string; codigo: string }[] = [];
+        for (let i = 0; i < codigos.length; i += 500) {
+          const { data } = await ctx.supabase.from("experiment_plots").select("id, codigo").eq("experiment_id", ex.id).in("codigo", codigos.slice(i, i + 500));
+          achadas.push(...(data ?? []));
+        }
+        const faltam = codigos.filter((c) => !achadas.some((p) => p.codigo === c));
+        if (faltam.length) throw new UserError(`Parcela(s) não encontrada(s) no ensaio: ${faltam.slice(0, 10).join(", ")}${faltam.length > 10 ? "…" : ""}`);
+        cfg.parcelas = achadas.map((p) => p.id);
+      }
+      // o ensaio precisa estar no escopo de ensaios do link (o painel só mostra o que está nele)
+      if (cfg.experimentos.length && !cfg.experimentos.includes(ex.id)) cfg.experimentos.push(ex.id);
+    } else {
+      cfg.ensaio_campo = null;
+      cfg.tratamentos = [];
+    }
     // ensaios precisam pertencer à organização e ser visíveis a quem compartilha
     if (cfg.experimentos.length) {
       const { data } = await ctx.supabase.from("experiments").select("id").eq("organization_id", ctx.orgId).in("id", cfg.experimentos);

@@ -21,9 +21,9 @@ export default async function BulletinsPage() {
   return (
     <>
       <PageHeader
-        title="Boletins Entomo Agro 360"
+        title="Boletins"
         breadcrumbs={[{ href: "/app/editorial", label: "Editorial" }, { label: "Boletins" }]}
-        description={`Meta do piloto: ${meta} edições trimestrais (3º e 6º meses), condicionadas à validação de conteúdo. Publicados: ${published}.`}
+        description={`Meta do programa: ${meta} edições trimestrais (3º e 6º meses), condicionadas à validação de conteúdo. Publicados: ${published}.`}
       />
       <Alert tone="info">As edições são montadas pela equipe a partir de conteúdos validados. Nada é gerado automaticamente.</Alert>
       <div className="mt-5 grid gap-5 lg:grid-cols-3">
@@ -63,7 +63,7 @@ export default async function BulletinsPage() {
                 <input type="hidden" name="canais" value="boletim" />
                 <input type="hidden" name="requer_validacao_cientifica" value="on" />
                 <Field label="Título da edição" name="titulo" required>
-                  <Input name="titulo" required placeholder="Ex.: Boletim Entomo Agro 360 — 1º trimestre" />
+                  <Input name="titulo" required placeholder="Ex.: Boletim de ensaios — 1º trimestre" />
                 </Field>
                 <SubmitButton>Criar edição</SubmitButton>
               </ActionForm>

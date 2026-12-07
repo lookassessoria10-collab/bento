@@ -33,7 +33,7 @@ export default async function ReportsPage({ searchParams }: PageProps<"/app/rela
   return (
     <>
       <PageHeader
-        title="Relatórios e avaliação do piloto"
+        title="Relatórios e avaliação do programa"
         description={`Indicadores do pré-projeto calculados de dados reais, de ${fmtDate(p.de)} a ${fmtDate(p.ate)}.`}
         actions={
           <a className={buttonClass("secondary")} href={`/app/relatorios/pdf?${qs}`} target="_blank" rel="noopener">
@@ -195,7 +195,7 @@ export default async function ReportsPage({ searchParams }: PageProps<"/app/rela
           </CardBody>
         </Card>
         <Card>
-          <CardHeader title="Relatório final do piloto" description="Entregas, dificuldades, participação do público, aprendizados, limitações, recomendações, revisão e anexos — com revisão e PDF real." />
+          <CardHeader title="Relatório final do programa" description="Entregas, dificuldades, participação do público, aprendizados, limitações, recomendações, revisão e anexos — com revisão e PDF real." />
           <CardBody>
             {finalReport ? (
               <Link className={buttonClass("primary")} href={`/app/editorial/${finalReport.id}`}>
@@ -204,7 +204,7 @@ export default async function ReportsPage({ searchParams }: PageProps<"/app/rela
             ) : has(ctx, "editorial.criar") ? (
               <ActionForm action={createEditorialItem}>
                 <input type="hidden" name="tipo" value="relatorio_piloto" />
-                <input type="hidden" name="titulo" value="Relatório final do piloto Entomo Agro 360" />
+                <input type="hidden" name="titulo" value="Relatório final do período" />
                 <input type="hidden" name="canais" value="interno" />
                 <SubmitButton>Iniciar relatório final</SubmitButton>
               </ActionForm>

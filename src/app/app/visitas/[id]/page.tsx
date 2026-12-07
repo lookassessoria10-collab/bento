@@ -73,7 +73,7 @@ export default async function VisitPage({ params }: PageProps<"/app/visitas/[id]
                 { label: "Fazenda", value: (v.farms as unknown as { nome: string } | null)?.nome },
                 { label: "Local", value: v.local },
                 { label: "Interlocutores", value: v.interlocutores },
-                { label: "Estudantes participantes", value: participants.join(", ") },
+                { label: "Equipe participante", value: participants.join(", ") },
                 { label: "Lembretes", value: v.lembrete },
                 { label: "Motivo da situação", value: v.motivo_status },
               ]}

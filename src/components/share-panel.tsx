@@ -6,6 +6,7 @@ import { LineChart } from "@/components/charts";
 import { FASE_COLORS, MonthlyPairs, StackedBars } from "@/components/charts-extra";
 import { cx } from "@/components/ui";
 import type { ShareDto } from "@/lib/share-dto";
+import { CampoCompartilhado } from "@/components/campo/campo-compartilhado";
 
 const FASES: [string, string][] = [
   ["planejado", "Planejado"],
@@ -118,6 +119,8 @@ export function SharePanel({ dto, preview = false }: { dto: ShareDto; preview?: 
             ))}
           </section>
         )}
+
+        {dto.campo && <CampoCompartilhado campo={dto.campo} />}
 
         {dto.graficos && (
           <div className="grid gap-5 lg:grid-cols-3">

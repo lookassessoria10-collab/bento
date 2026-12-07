@@ -67,7 +67,7 @@ export function Logo({
         <span className={cx("font-display font-bold tracking-tight", word, tone === "light" ? "text-white" : "text-brand-900")}>Bento</span>
         {assinatura !== false && (
           <span className={cx("mt-1 whitespace-nowrap text-[10px] font-medium tracking-wide", tone === "light" ? "text-white/60" : "text-muted")}>
-            {assinatura ?? "Gestão científica | Entomo Agro 360"}
+            {assinatura ?? "Gestão de ensaios agrícolas"}
           </span>
         )}
       </span>

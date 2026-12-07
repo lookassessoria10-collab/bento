@@ -11,7 +11,7 @@ import { addRole, addWorkFront, closeWorkFront, inviteMember, resendInvite, revo
 
 export const metadata: Metadata = { title: "Equipe" };
 
-const PERSON_TYPES = { pesquisador: "Pesquisador", orientador: "Orientador", estudante: "Estudante", tecnico: "Técnico", contato_externo: "Contato externo", outro: "Outro" };
+const PERSON_TYPES = { pesquisador: "Pesquisador", orientador: "Consultor técnico", estudante: "Equipe de campo", tecnico: "Técnico", contato_externo: "Contato externo", outro: "Outro" };
 const PERSON_STATUS = { pendente_confirmacao: "Pendente de confirmação", confirmado: "Confirmado", inativo: "Inativo" };
 
 export default async function TeamPage({ searchParams }: PageProps<"/app/equipe">) {
@@ -195,7 +195,7 @@ export default async function TeamPage({ searchParams }: PageProps<"/app/equipe"
     return (
       <div className="grid gap-5 lg:grid-cols-3">
         <Card className="lg:col-span-2">
-          <CardHeader title="Pessoas do projeto" description="Pesquisadores, orientadores e contatos — com ou sem conta. Sem e-mails inventados." />
+          <CardHeader title="Pessoas do projeto" description="Pesquisadores, consultores e contatos — com ou sem conta. Sem e-mails inventados." />
           <Table>
             <thead>
               <tr>

@@ -19,7 +19,7 @@ export function AuthCard({ title, description, children, footer }: { title: stri
           <Logo tone="light" size="md" />
         </Link>
         <div className="relative max-w-md">
-          <p className="mb-3 text-[12px] font-bold uppercase tracking-[0.18em] text-accent-500">Entomo Agro 360</p>
+          <p className="mb-3 text-[12px] font-bold uppercase tracking-[0.18em] text-accent-500">Ensaios agrícolas</p>
           <h2 className="font-display text-[40px] font-semibold leading-[1.08] tracking-tight">Pesquisa agrícola organizada, do campo à publicação.</h2>
           <p className="mt-4 text-[15px] leading-relaxed text-white/70">
             Experimentos, visitas, resultados e revisão científica em um só lugar — com rastreabilidade e autorização em cada etapa.
@@ -42,7 +42,7 @@ export function AuthCard({ title, description, children, footer }: { title: stri
             })}
           </ul>
         </div>
-        <p className="relative text-xs text-white/40">Bento · Gestão científica | Entomo Agro 360</p>
+        <p className="relative text-xs text-white/40">Bento · Gestão de ensaios agrícolas</p>
       </aside>
 
       <div className="flex items-center justify-center px-5 py-10 sm:px-8">

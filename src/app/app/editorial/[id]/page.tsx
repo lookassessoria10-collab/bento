@@ -67,7 +67,7 @@ export default async function EditorialItemPage({ params }: PageProps<"/app/edit
             </Alert>
           )}
           <Card>
-            <CardHeader title={mode === "instagram" ? "Conteúdo do post" : mode === "relatorio" ? "Relatório final do piloto" : "Texto"} description="Texto puro estruturado; nenhum HTML é aceito." />
+            <CardHeader title={mode === "instagram" ? "Conteúdo do post" : mode === "relatorio" ? "Relatório final do programa" : "Texto"} description="Texto puro estruturado; nenhum HTML é aceito." />
             <CardBody>
               <DraftEditor itemId={id} initial={draft} editable={has(ctx, "editorial.criar")} locked={locked} mode={mode} />
             </CardBody>

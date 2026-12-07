@@ -32,7 +32,7 @@ export function PublicShell({ children }: { children: ReactNode }) {
       <footer className="border-t border-border/60 bg-surface/60 py-8">
         <div className="mx-auto flex max-w-5xl flex-col items-center justify-between gap-3 px-4 text-xs text-muted sm:flex-row">
           <Logo size="sm" />
-          <p>Projeto acadêmico de acompanhamento e divulgação científica.</p>
+          <p>Bento · gestão de ensaios agrícolas.</p>
           <div className="flex gap-4 sm:hidden">
             <Link href="/transparencia">Transparência</Link>
             <Link href="/privacidade">Privacidade</Link>

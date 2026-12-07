@@ -68,9 +68,14 @@ export default async function ExperimentsPage({ searchParams }: PageProps<"/app/
               </LinkButton>
             )}
             {has(ctx, "experimentos.criar") && (
-              <LinkButton variant="primary" href="/app/experimentos/novo">
-                <Plus aria-hidden className="h-4 w-4" /> Novo experimento
-              </LinkButton>
+              <>
+                <LinkButton href="/app/experimentos/novo">
+                  <Plus aria-hidden className="h-4 w-4" /> Novo experimento
+                </LinkButton>
+                <LinkButton variant="primary" href="/app/experimentos/novo-ensaio">
+                  <Plus aria-hidden className="h-4 w-4" /> Novo ensaio (assistente)
+                </LinkButton>
+              </>
             )}
           </>
         }

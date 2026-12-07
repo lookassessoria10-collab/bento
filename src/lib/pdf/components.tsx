@@ -78,7 +78,7 @@ export function BentoPage({ meta, children }: { meta: DocMeta; children: ReactNo
       <View style={s.header} fixed>
         <View style={{ flexDirection: "row", alignItems: "center", gap: 6 }}>
           <Mark size={14} />
-          <Text style={s.headerText}>Bento · {meta.assinatura ?? "Gestão científica | Entomo Agro 360"}</Text>
+          <Text style={s.headerText}>Bento · {meta.assinatura ?? "Gestão de ensaios agrícolas"}</Text>
         </View>
         <Text style={s.headerText}>{meta.titulo}</Text>
       </View>
@@ -131,7 +131,7 @@ export async function renderPdf(doc: ReactNode): Promise<Buffer> {
 
 export function DocRoot({ children, title }: { children: ReactNode; title: string }) {
   return (
-    <Document title={title} author="Bento" creator="Bento — Entomo Agro 360" producer="Bento">
+    <Document title={title} author="Bento" creator="Bento — Gestão de ensaios agrícolas" producer="Bento">
       {children}
     </Document>
   );

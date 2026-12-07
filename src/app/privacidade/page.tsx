@@ -9,7 +9,7 @@ export default function PrivacyPage() {
       <article className="mx-auto max-w-3xl space-y-4 text-sm leading-relaxed">
         <h1 className="text-2xl font-semibold text-brand-900">Aviso de privacidade e institucional</h1>
         <p>
-          O Bento é a plataforma de gestão científica do projeto acadêmico Entomo Agro 360, atualmente em fase de alinhamento institucional.
+          O Bento é uma plataforma para gestão de ensaios agrícolas: planejamento, coleta em campo, estatística e compartilhamento de resultados com clientes.
           Este aviso não declara certificações, credenciamentos ou aprovações que ainda não existam.
         </p>
         <h2 className="text-lg font-semibold">Quais dados tratamos</h2>

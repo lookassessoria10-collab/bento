@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { CommandPalette } from "@/components/command-palette";
 import { useEffect, useState, useSyncExternalStore } from "react";
 import {
   BarChart3,
@@ -122,8 +123,11 @@ export function AppShell({
   assinatura,
   unread,
   demo = false,
+  podeCriar = false,
   children,
 }: {
+  /** pode criar ensaios: mostra o atalho “Novo ensaio” na paleta Ctrl/Cmd+K */
+  podeCriar?: boolean;
   nav: NavItem[];
   user: { nome: string; papel: string };
   orgNome: string;
@@ -295,9 +299,18 @@ export function AppShell({
                 name="q"
                 type="search"
                 placeholder="Buscar nesta organização…"
-                className="h-10 w-full rounded-xl border border-border bg-surface pl-10 pr-3 text-sm shadow-soft transition-colors placeholder:text-muted/70 focus:border-brand-500 focus:outline-none focus:ring-4 focus:ring-brand-500/15"
+                className="h-10 w-full rounded-xl border border-border bg-surface pl-10 pr-20 text-sm shadow-soft transition-colors placeholder:text-muted/70 focus:border-brand-500 focus:outline-none focus:ring-4 focus:ring-brand-500/15"
               />
+              <button
+                type="button"
+                onClick={() => window.dispatchEvent(new Event("bento:paleta"))}
+                className="absolute right-2 top-1/2 hidden -translate-y-1/2 rounded-md border border-border bg-surface-muted px-1.5 py-0.5 text-[10px] font-semibold text-muted hover:text-brand-800 sm:block"
+                title="Busca rápida e comandos (Ctrl/⌘ K)"
+              >
+                Ctrl K
+              </button>
             </form>
+            <CommandPalette paginas={nav.map((n) => ({ href: n.href, label: n.label }))} podeCriar={podeCriar} />
             <div className="ml-auto flex items-center gap-1.5">
               <Link
                 href="/app/notificacoes"

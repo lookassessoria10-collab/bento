@@ -188,7 +188,7 @@ function Hub() {
     <>
       <section className="grid items-center gap-10 lg:grid-cols-[1.15fr_1fr]">
         <div>
-          <Kicker>Apresentação interativa · Entomo Agro 360</Kicker>
+          <Kicker>Apresentação interativa · Bento</Kicker>
           <h1 className="mt-4 font-display text-5xl font-bold leading-[0.98] tracking-tight sm:text-7xl">
             Conheça o <span className="text-[#a7d572]">Bento</span>
           </h1>

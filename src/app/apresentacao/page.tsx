@@ -5,7 +5,7 @@ import "./deck.css";
 // Página pública (fora de /app, sem login): só conteúdo explicativo e exemplos ilustrativos, nenhum dado do banco.
 export const metadata: Metadata = {
   title: "Apresentação do Bento",
-  description: "Como funciona o Bento, a plataforma de gestão científica do Entomo Agro 360: funções, papéis, fluxos de revisão e publicação.",
+  description: "Como funciona o Bento, a plataforma de gestão de ensaios agrícolas: funções, papéis, fluxos de revisão e publicação.",
   robots: { index: false, follow: false },
 };
 

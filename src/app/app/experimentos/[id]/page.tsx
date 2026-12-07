@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Archive, Copy, FileDown, MapPin, Navigation, Pencil, Plus } from "lucide-react";
+import { Archive, Copy, FileDown, MapPin, Navigation, Pencil, Plus, Sprout } from "lucide-react";
 import { directionsUrl, fmtCoord, mapsUrl } from "@/lib/geo";
 import { requireContext } from "@/lib/auth";
 import type { Database } from "@/lib/supabase/database.types";
@@ -120,6 +120,9 @@ export default async function ExperimentPage({ params, searchParams }: PageProps
         }
         actions={
           <>
+            <LinkButton variant="primary" href={`${base}/campo`}>
+              <Sprout aria-hidden className="h-4 w-4" /> Campo e resultados
+            </LinkButton>
             <a className={buttonClass("secondary")} href={`${base}/ficha`} target="_blank" rel="noopener">
               <FileDown aria-hidden className="h-4 w-4" /> Ficha PDF
             </a>
@@ -645,7 +648,7 @@ export default async function ExperimentPage({ params, searchParams }: PageProps
                       colaborador: "Colaborador",
                       equipe_tecnica: "Equipe técnica",
                       estudante: "Estudante",
-                      orientador: "Orientador",
+                      orientador: "Consultor técnico",
                       outro: "Outro",
                     })}
                   />

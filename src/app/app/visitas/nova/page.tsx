@@ -54,7 +54,7 @@ export default async function NewVisitPage({ searchParams }: PageProps<"/app/vis
               </div>
             </fieldset>
             <fieldset className="md:col-span-2">
-              <legend className="text-sm font-medium">Estudantes participantes</legend>
+              <legend className="text-sm font-medium">Equipe participante</legend>
               <div className="mt-2 flex flex-wrap gap-4">
                 {people
                   .filter((p) => p.tipo === "estudante")
