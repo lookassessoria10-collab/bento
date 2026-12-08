@@ -5,7 +5,7 @@
 ```bash
 gh repo create bento-entomoagro360 --private --source . --push
 ```
-O workflow `.github/workflows/ci.yml` roda lint, tipos, unitários, integração (Supabase descartável no runner), build e E2E. Não precisa de segredos.
+O workflow `.github/workflows/ci.yml` roda lint, tipos, unitários, integração (Supabase descartável no runner), build, importa a demonstração sintética (`npm run demo:apply`) e roda o E2E. Não precisa de segredos.
 
 ## 2. Supabase (produção)
 

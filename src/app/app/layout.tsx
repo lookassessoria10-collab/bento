@@ -5,10 +5,22 @@ import { ROLE_LABELS } from "@/lib/permissions";
 import { AppShell, type NavItem } from "@/components/shell";
 import { Flash } from "@/components/client";
 import { ASSINATURA_PADRAO } from "@/lib/marca";
+import { BrandLoader } from "@/components/splash";
 
 export const metadata: Metadata = { robots: { index: false, follow: false } };
 
-export default async function AppLayout({ children }: LayoutProps<"/app">) {
+// A tela de carregamento em tela cheia (entrada no app após o login) fica aqui, e não num app/loading.tsx na raiz:
+// na raiz ela envolveria TODAS as rotas, o streaming começaria com 200 antes do notFound() e as páginas públicas
+// (ex.: /publicacoes/[slug]) nunca responderiam 404 de verdade.
+export default function AppLayout({ children }: LayoutProps<"/app">) {
+  return (
+    <Suspense fallback={<BrandLoader full label="Preparando seu espaço…" />}>
+      <AppFrame>{children}</AppFrame>
+    </Suspense>
+  );
+}
+
+async function AppFrame({ children }: { children: React.ReactNode }) {
   const ctx = await requireContext();
   const { supabase } = ctx;
 

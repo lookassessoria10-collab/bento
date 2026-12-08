@@ -38,7 +38,7 @@ O banco de produção nasce apenas com: a organização inicial (configuração 
 
 - `npx supabase start` sobe tudo nas portas 557xx (API 55721, banco 55722, e-mails de teste em http://127.0.0.1:55724).
 - Usuários de teste: `*@bento.local`, senha `bento-local-123` (somente local; o seed não roda em produção e se recusa a rodar se houver experimentos reais).
-- `npm run db:reset` recria o banco; rode antes de `npm run test:integration` e `npm run test:e2e` para resultados reprodutíveis.
+- `npm run db:reset` recria o banco; rode antes de `npm run test:integration` e `npm run test:e2e` para resultados reprodutíveis. O E2E também precisa da demonstração importada (`npm run demo:apply`), como faz o CI.
 
 ## Começar a cadastrar dados reais sem usar os fictícios
 

@@ -8,7 +8,8 @@ on:
 jobs:
   verificar:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    # o E2E roda contra `npm run dev` (compila cada rota na primeira visita) e sozinho leva 20+ min
+    timeout-minutes: 45
     env:
       NEXT_PUBLIC_SITE_URL: http://localhost:3000
       FEEDBACK_HASH_SALT: ci
@@ -39,6 +40,9 @@ jobs:
       - run: npm run test:integration
       - run: npm run build
       - run: npx playwright install --with-deps chromium
+      # organização de demonstração (dados sintéticos) usada por demo.spec e compartilhamento.spec;
+      # não vem do seed.sql. Só grava no Supabase local do .env.local acima.
+      - run: npm run demo:apply
       - run: npm run test:e2e
       - uses: actions/upload-artifact@v4
         if: failure()
