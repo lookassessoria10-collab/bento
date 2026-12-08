@@ -19,9 +19,11 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      # versão fixa (a mesma do package.json): "latest" consulta a API do GitHub
+      # e falha quando o limite de consultas do runner se esgota
       - uses: supabase/setup-cli@v1
         with:
-          version: latest
+          version: 2.122.0
       # banco descartável: aplica todas as migrations do zero + seed local
       - run: supabase start -x studio,realtime,edge-runtime,logflare,vector,imgproxy,supavisor
       - name: Variáveis do Supabase local
