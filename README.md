@@ -41,7 +41,7 @@ O seed local inclui o ensaio **“Meraki Soja 2026–2027”**: DBC com 8 tratam
 | `npm run lint` · `npm run typecheck` | Qualidade |
 | `npm test` | Testes unitários (Vitest) |
 | `npm run test:integration` | RLS, isolamento, fluxo de aprovação e Storage contra o Supabase local |
-| `npm run test:e2e` | Playwright (desktop + celular) contra `npm run dev` |
+| `npm run test:e2e` | Playwright (desktop + celular) contra `npm run dev` (banco com seed + `npm run demo:apply`) |
 | `npm run db:reset` | Recria o banco local do zero (migrations + seed) |
 | `npm run db:types` | Regenera `src/lib/supabase/database.types.ts` |
 | `npm run bootstrap:admin -- --email x@y --nome "Nome"` | Cria o primeiro administrador em produção |

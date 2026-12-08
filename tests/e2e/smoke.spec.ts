@@ -79,7 +79,8 @@ test("rotas protegidas exigem login e páginas públicas não expõem dados inte
   await page.goto("/app/experimentos");
   await expect(page).toHaveURL(/\/login\?next=%2Fapp%2Fexperimentos/);
   await page.goto("/");
-  await expect(page.getByText(/em desenvolvimento/)).toBeVisible();
+  // portal institucional desativado: só a apresentação do produto, sem publicações
+  await expect(page.getByRole("link", { name: "Acesso da equipe" })).toBeVisible();
   await expect(page.getByText("EA360-001")).toHaveCount(0);
   const r = await page.goto("/publicacoes/qualquer-coisa");
   expect(r?.status()).toBe(404);

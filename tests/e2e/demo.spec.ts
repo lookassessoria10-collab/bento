@@ -12,6 +12,7 @@ test.skip(!/127\.0\.0\.1|localhost/.test(URL ?? ""), "somente Supabase local");
 test.beforeAll(async () => {
   const sb = createClient(URL, process.env.SUPABASE_SECRET_KEY!, { auth: { persistSession: false } });
   const { data: org } = await sb.from("organizations").select("id").eq("slug", "unidade-modelo-cerrado-demo").eq("is_demo", true).single();
+  if (!org) throw new Error("Organização de demonstração ausente: rode `npm run demo:apply` depois do `supabase db reset`.");
   const { data: list } = await sb.auth.admin.listUsers({ perPage: 1000 });
   let user = list?.users.find((u) => u.email === "demo-gestor@bento.local");
   if (!user) user = (await sb.auth.admin.createUser({ email: "demo-gestor@bento.local", password: PASSWORD, email_confirm: true, user_metadata: { nome: "Gestor Demo" } })).data.user!;
