@@ -28,6 +28,7 @@ import {
   Search,
   Settings,
   Sprout,
+  Camera,
   Users,
   X,
 } from "lucide-react";
@@ -40,6 +41,7 @@ const ICONS = {
   calendario: CalendarDays,
   compartilhamentos: Share2,
   experimentos: FlaskConical,
+  escanear: Camera,
   visitas: CalendarCheck,
   atividades: CheckSquare,
   resultados: Sprout,
@@ -73,10 +75,11 @@ export interface NavItem {
 }
 
 // atalhos da barra inferior (celular/tablet); o restante fica em "Mais"
-const PRIMARY = ["/app", "/app/experimentos", "/app/visitas", "/app/atividades"];
+const PRIMARY = ["/app", "/app/experimentos", "/app/escanear", "/app/visitas", "/app/atividades"];
 const SHORT: Record<string, string> = {
   "/app": "Painel",
   "/app/experimentos": "Ensaios",
+  "/app/escanear": "Escanear",
   "/app/visitas": "Acompanh.",
   "/app/atividades": "Pendências",
 };

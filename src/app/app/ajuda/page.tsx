@@ -47,7 +47,7 @@ const SEGMENTOS: Segmento[] = [
         passos: [
           "Na visita, baixe o “Caderno PDF”: cada página tem QR code, 4 marcadores nos cantos e faixas de 11 parcelas.",
           "Preencha à caneta, com letra de forma. Use os quadrados [ ] para ocorrências e decisões de manejo.",
-          "Toque em “Escanear caderno” e fotografe a página inteira, de cima, com boa luz. Dá para enviar várias fotos de uma vez.",
+          "No menu, toque em “Escanear ficha” (no celular, fica na barra de baixo), escolha o ensaio e a visita — ou crie a visita ali mesmo — e fotografe a página inteira, de cima, com boa luz. Dá para enviar várias fotos de uma vez.",
           "Revise: valores com confiança abaixo de 80%, vazios ou parcelas desconhecidas aparecem destacados. Use zoom para conferir com a foto.",
           "Toque em “Confirmar e Salvar na Visita”. Os valores entram com origem “foto (OCR)”.",
         ],

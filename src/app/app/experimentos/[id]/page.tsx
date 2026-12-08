@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Archive, Copy, FileDown, MapPin, Navigation, Pencil, Plus, Sprout } from "lucide-react";
+import { Archive, Camera, Copy, FileDown, MapPin, Navigation, Pencil, Plus, Sprout } from "lucide-react";
 import { directionsUrl, fmtCoord, mapsUrl } from "@/lib/geo";
 import { requireContext } from "@/lib/auth";
 import type { Database } from "@/lib/supabase/database.types";
@@ -122,6 +122,9 @@ export default async function ExperimentPage({ params, searchParams }: PageProps
           <>
             <LinkButton variant="primary" href={`${base}/campo`}>
               <Sprout aria-hidden className="h-4 w-4" /> Campo e resultados
+            </LinkButton>
+            <LinkButton variant="accent" href={`/app/escanear?ensaio=${id}`}>
+              <Camera aria-hidden className="h-4 w-4" /> Escanear ficha
             </LinkButton>
             <a className={buttonClass("secondary")} href={`${base}/ficha`} target="_blank" rel="noopener">
               <FileDown aria-hidden className="h-4 w-4" /> Ficha PDF

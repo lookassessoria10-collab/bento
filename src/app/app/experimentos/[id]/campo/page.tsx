@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { CheckCircle2, Circle } from "lucide-react";
+import { Camera, CheckCircle2, Circle } from "lucide-react";
 import { ActionForm, Flash, SubmitButton } from "@/components/client";
 import { Alert, Card, CardBody, CardHeader, DemoBadge, Field, Input, PageHeader, Select, Table, Td, Th, buttonClass, cx } from "@/components/ui";
 import { listarCulturas } from "@/lib/data/campo";
@@ -42,9 +42,9 @@ export default async function CampoPage({ params }: PageProps<"/app/experimentos
   const lancadas = ens.visitas.reduce((s, v) => s + v.lancadas, 0);
   const passos = [
     { ok: !!exp.culture_id && !!(exp.data_emergencia || exp.data_plantio), titulo: "Cultura e datas", texto: "Defina a cultura e a data de plantio/emergência para calcular o DAE.", href: "#dados" },
-    { ok: ens.totalParcelas > 0, titulo: "Parcelas e tratamentos", texto: "Importe a planilha de parcelas ou gere blocos × tratamentos.", href: `/app/experimentos/${id}/campo/parcelas` },
+    { ok: ens.totalParcelas > 0, titulo: "Parcelas e tratamentos", texto: "Importe a planilha de parcelas (o modelo está na aba Parcelas e tratamentos).", href: `/app/experimentos/${id}/campo/parcelas` },
     { ok: ens.visitas.some((v) => v.stage_template_id), titulo: "Primeira visita", texto: "Escolha um estádio na linha do tempo e crie a visita.", href: "#linha" },
-    { ok: lancadas > 0, titulo: "Lançar avaliações", texto: "Digite no celular, cole a planilha ou escaneie o caderno.", href: "#linha" },
+    { ok: lancadas > 0, titulo: "Lançar avaliações", texto: "Digite no celular, importe a planilha ou use o botão Escanear ficha.", href: "#linha" },
     { ok: false, titulo: "Resultados e pódio", texto: "Veja ranking, estatística e compartilhe com o cliente.", href: `/app/experimentos/${id}/campo/resultados` },
   ];
   const faltam = passos.slice(0, 4).filter((p) => !p.ok).length;
@@ -66,6 +66,13 @@ export default async function CampoPage({ params }: PageProps<"/app/experimentos
           </>
         }
         breadcrumbs={[{ href: "/app/experimentos", label: "Experimentos" }, { href: `/app/experimentos/${id}`, label: exp.codigo }, { label: "Campo" }]}
+        actions={
+          podeLancar && (
+            <Link href={`/app/escanear?ensaio=${id}`} className={buttonClass("accent", "lg")}>
+              <Camera aria-hidden className="h-5 w-5" /> Escanear ficha
+            </Link>
+          )
+        }
       />
       <Flash />
       <CampoNav expId={id} atual="visao" contagem={{ parcelas: ens.totalParcelas }} />

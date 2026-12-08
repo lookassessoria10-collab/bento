@@ -34,12 +34,16 @@ async function AppFrame({ children }: { children: React.ReactNode }) {
       .eq("revisor_id", ctx.userId),
   ]);
 
+  // leitura do caderno por foto: quem lança avaliações (a tela repete a checagem por ensaio)
+  const podeLancar = has(ctx, "visitas.gerenciar") || ctx.roles.includes("pesquisador");
+
   // Menu agrupado por seção. As URLs antigas continuam as mesmas; cada página repete a checagem de permissão no servidor.
   const nav: NavItem[] = [
     { href: "/app", label: "Painel geral", icon: "dashboard", section: "geral", match: ["/app/gestao", "/app/painel"] },
     { href: "/app/calendario", label: "Calendário", icon: "calendario", section: "geral" },
     { href: "/app/relatorios", label: "Relatórios", icon: "relatorios", section: "geral" },
     { href: "/app/experimentos", label: "Ensaios", icon: "experimentos", section: "pesquisas" },
+    ...(podeLancar ? [{ href: "/app/escanear", label: "Escanear ficha", icon: "escanear", section: "pesquisas" } satisfies NavItem] : []),
     { href: "/app/visitas", label: "Acompanhamentos", icon: "visitas", section: "pesquisas" },
     { href: "/app/resultados", label: "Resultados", icon: "resultados", section: "pesquisas" },
     { href: "/app/atividades", label: "Pendências", icon: "atividades", section: "gestao" },

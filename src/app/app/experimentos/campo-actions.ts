@@ -307,6 +307,8 @@ const visitaEstadioSchema = z.object({
   chuva_mm: optNum(0, 1000),
   vento: optText(80),
   condicao_solo: optText(120),
+  /** "escanear": depois de criar, abre direto a leitura da ficha por foto */
+  destino: z.enum(["escanear"]).optional(),
 });
 
 export async function criarVisitaEstadio(fd: FormData): Promise<ActionResult> {
@@ -350,7 +352,8 @@ export async function criarVisitaEstadio(fd: FormData): Promise<ActionResult> {
         .single(),
     );
     revalidatePath(caminho(exp.id));
-    return { ok: true, message: `Visita do estádio ${st.codigo} criada.`, redirectTo: caminho(exp.id, `/visita/${rec.id}`) };
+    revalidatePath("/app/escanear");
+    return { ok: true, message: `Visita do estádio ${st.codigo} criada.`, redirectTo: caminho(exp.id, `/visita/${rec.id}${input.destino === "escanear" ? "/escanear" : ""}`) };
   });
 }
 
@@ -358,7 +361,7 @@ export async function salvarVisitaCampo(fd: FormData): Promise<ActionResult> {
   return run(async () => {
     const ctx = await requireContext();
     const id = uuid.parse(fd.get("record_id"));
-    const input = visitaEstadioSchema.omit({ experiment_id: true, stage_template_id: true, data: true }).parse(formToObject(fd));
+    const input = visitaEstadioSchema.omit({ experiment_id: true, stage_template_id: true, data: true, destino: true }).parse(formToObject(fd));
     const res = await ctx.supabase.from("visit_records").update(input).eq("id", id).select("id, experiment_id");
     const rows = assertOk(res);
     if (!rows.length) throw new UserError("Você não tem permissão para editar esta visita.");

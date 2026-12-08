@@ -39,6 +39,7 @@ const PAGES = [
   "/app/configuracoes?aba=piloto",
   "/app/configuracoes?aba=auditoria",
   "/app/busca?q=soja",
+  "/app/escanear",
   "/app/notificacoes",
   "/app/ajuda",
 ];
